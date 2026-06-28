@@ -1,0 +1,18 @@
+import wollok.game.*
+import cuidadores.*
+import aves.*
+import juego.*
+
+program ecoCatchGame {
+    
+    game.title("ecoCatch")
+    game.width(30)
+    game.height(14)
+    game.cellSize(64)
+    
+    game.boardGround("fondoEcoparque.png")
+
+    juego.iniciar()
+    
+    game.start()
+}
