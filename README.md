@@ -35,7 +35,7 @@ Frecuencia de Aparición (Spawn Rate): Los objetos caen desde posiciones X aleat
 
 ## Elementos del Juego y Sistema de Puntuación
 
-El juego cuenta con un set cerrado de 8 assets interactivos para optimizar el desarrollo en Wollok:
+El juego cuenta con un set de 9 assets interactivos:
 
 Aves para Rescatar (Puntos)
 Cóndor Andino: Rareza alta. Cae rápido por su peso, pero rescatarlo otorga el máximo puntaje (+100 pts).
@@ -49,7 +49,7 @@ Flamenco Austral: Rareza común. Cae a una velocidad estándar y constante para 
 Obstáculos y Power-ups
 Caca de Pájaro (Obstáculo): Cae del cielo de forma aleatoria. Si toca la red, reduce temporalmente la velocidad de movimiento de los cuidadores por 3 segundos.
 
-Fruta Silvestre (Velocidad): Al ser atrapada, anula el efecto de la caca y otorga un aumento temporal de velocidad (speed-boost).
+Fruta (Velocidad): Al ser atrapada, anula el efecto de la caca y otorga un aumento temporal de velocidad (speed-boost).
 
 Corazón (Vida): Aparece de forma muy limitada y sirve para recuperar una de las vidas perdidas.
 

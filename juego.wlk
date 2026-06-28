@@ -1,6 +1,8 @@
 import wollok.game.*
 import cuidadores.*
 import aves.*
+import frutas.*
+import caca.*
 
 object juego {
 
@@ -15,10 +17,16 @@ object juego {
         keyboard.right().onPressDo { 
             cuidadores.moverALaDerecha() }
 
-        // Agregamos las aves para probar
+        // Agregamos los assets para probar
         game.addVisual(condor)
         game.addVisual(flamenco)
         game.addVisual(guacamayo)
         game.addVisual(colibri)
+        game.addVisual(mandarina)
+        game.addVisual(calafate)
+        game.addVisual(caca1)
+        game.addVisual(caca2)
+        game.addVisual(corazon)
+
     }
 }
