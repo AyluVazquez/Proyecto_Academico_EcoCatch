@@ -1,7 +1,7 @@
 import wollok.game.*
 
 object cuidadores {
-    var property position = game.at(11, 0)
+    var property position = game.at(12, 0)
 
     method image() {
         return "cuidadores.png"
@@ -17,11 +17,11 @@ object cuidadores {
 
     method moverALaIzquierda() {
         if(self.puedeMoverALaIzquierda())
-            position = position.left(1)
+            position = position.left(2)
     }
 
     method moverALaDerecha() {
         if(self.puedeMoverALaDerecha())
-            position = position.right(1)
+            position = position.right(2)
     }
 }

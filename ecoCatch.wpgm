@@ -2,17 +2,23 @@ import wollok.game.*
 import cuidadores.*
 import aves.*
 import juego.*
+import interfaces.*
+import configuracion.*
 
 program ecoCatchGame {
-    
     game.title("ecoCatch")
     game.width(30)
     game.height(14)
     game.cellSize(64)
     
-    game.boardGround("fondoEcoparque.png")
+    menuPrincipal.cargar()
 
-    juego.iniciar()
+    // Celda blanca lo agrego de ayuda visual para desarrollo
+    game.addVisual(celdaBlanca)
+    keyboard.w().onPressDo({ celdaBlanca.moverArriba() })
+    keyboard.s().onPressDo({ celdaBlanca.moverAbajo() })
+    keyboard.a().onPressDo({ celdaBlanca.moverIzquierda() })
+    keyboard.d().onPressDo({ celdaBlanca.moverDerecha() })
     
     game.start()
 }

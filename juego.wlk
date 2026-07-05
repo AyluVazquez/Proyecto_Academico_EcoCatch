@@ -3,21 +3,17 @@ import cuidadores.*
 import aves.*
 import frutas.*
 import caca.*
+import interfaces.*
 
 object juego {
 
     method iniciar() {
-        // La visual de los cuidadores
+        game.clear() // Borra todo
+
+        fondoGameplay.visual().addVisual()
         game.addVisual(cuidadores)
 
-        // Cuando presiono la tecla se mueve
-        keyboard.left().onPressDo { 
-            cuidadores.moverALaIzquierda() }
-
-        keyboard.right().onPressDo { 
-            cuidadores.moverALaDerecha() }
-
-        // Agregamos los assets para probar
+        // Agregué los assets para testear
         game.addVisual(condor)
         game.addVisual(flamenco)
         game.addVisual(guacamayo)
@@ -28,5 +24,30 @@ object juego {
         game.addVisual(caca2)
         game.addVisual(corazon)
 
+        //Lo mismo con los contadores
+        game.addVisual(contadorVidas)
+        game.addVisual(contadorAves)
+
+        game.addVisual(celdaBlanca)
+        keyboard.w().onPressDo({ celdaBlanca.moverArriba() })
+        keyboard.s().onPressDo({ celdaBlanca.moverAbajo() })
+        keyboard.a().onPressDo({ celdaBlanca.moverIzquierda() })
+        keyboard.d().onPressDo({ celdaBlanca.moverDerecha() })
+
+        
+        keyboard.left().onPressDo({ cuidadores.moverALaIzquierda() })
+        keyboard.right().onPressDo({ cuidadores.moverALaDerecha() })
+        
+        
+        keyboard.z().onPressDo({ self.volverAlMenu() })
     }
+
+    method volverAlMenu() {
+        game.clear() 
+        menuPrincipal.cargar() 
+    }
+}
+
+object fondoGameplay {
+    const property visual = new Visual(image = "fondoEcoparque.png", position = game.at(0,0))
 }

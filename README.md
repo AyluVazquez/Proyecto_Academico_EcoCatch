@@ -11,7 +11,6 @@ Un día cualquiera en el Ecoparque de Buenos Aires, mientras el equipo de cuidad
 - Vazquez Aylén Adriana
 - Maceiro Milagros Jasmín
 - Suarez Rocío Guadalupe
-- Farias Alejandro David
 - Bitsuer Nicolás Ariel
 
 
@@ -35,16 +34,20 @@ Frecuencia de Aparición (Spawn Rate): Los objetos caen desde posiciones X aleat
 
 ## Elementos del Juego y Sistema de Puntuación
 
-El juego cuenta con un set de 9 assets interactivos:
+El juego cuenta con un set de assets interactivos:
 
-Aves para Rescatar (Puntos)
-Cóndor Andino: Rareza alta. Cae rápido por su peso, pero rescatarlo otorga el máximo puntaje (+100 pts).
+Aves para Rescatar 
+Cóndor Andino (Vultur gryphus): Rareza alta. Cae rápido por su peso, pero rescatarlo otorga el máximo puntaje.
 
-Guacamayo Rojo: Rareza alta. Su aparición es rarísima y cae con una trayectoria veloz (+80 pts).
+Guacamayo Rojo: Rareza alta. Su aparición es rarísima y cae con una trayectoria veloz.
 
-Picaflor Verde: Dificultad alta. Su caída es rápida y errática, exigiendo muchos reflejos (+50 pts).
+Picaflor Verde (Chlorostilbon lucidus): Dificultad alta. Su caída es rápida y errática, exigiendo muchos reflejos.
 
-Flamenco Austral: Rareza común. Cae a una velocidad estándar y constante para mantener el ritmo del juego (+10 pts).
+Flamenco Austral: Rareza común. Cae a una velocidad estándar y constante para mantener el ritmo del juego.
+
+Coscoroba (Coscoroba coscoroba): Rareza media. Cae a una velocidad estándar y constante.
+
+Cardenal común (Paroaria coronata): Rareza común. Posee una velocidad de caída lenta.
 
 Obstáculos y Power-ups
 Caca de Pájaro (Obstáculo): Cae del cielo de forma aleatoria. Si toca la red, reduce temporalmente la velocidad de movimiento de los cuidadores por 3 segundos.
@@ -61,7 +64,6 @@ Vazquez Aylén: Movimientos, interfaces y arte del juego.
 * Implementar el movimiento horizontal de los cuidadores
 * ⁠Implementar las interfaces del juego:
              • Vidas (corazones)
-             • Puntaje
              • Menú
              • Pantallas del juego
 * Diseñar y organizar los assets del juego:
@@ -96,4 +98,4 @@ Suarez Rocío: Controles y sonido del juego.
 
 - Objetos I - Comisión 5
 - Versión de wollok
-- Una vez terminado, no tenemos problemas en que el repositorio sea público / queremos manternerlo privado
+- Una vez terminado, no tenemos problemas en que el repositorio sea público.

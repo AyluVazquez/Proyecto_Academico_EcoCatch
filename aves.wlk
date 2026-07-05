@@ -19,3 +19,14 @@ object colibri {
     var property position = game.at(15, 5)
     method image() = "colibriOjoAbierto.png"
 }
+
+//A los contadores los agregué para testear:
+object contadorVidas {
+    var property position = game.at(26, 12)
+    method image() = "contadorVidas.png"
+}
+
+object contadorAves {
+    var property position = game.at(22, 12)
+    method image() = "contadorAves.png"
+}
