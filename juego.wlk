@@ -5,11 +5,30 @@ import interfaces.*
 
 object juego {
     const avesEnPantalla = [] 
+    var avesAtrapadas = 0
+    var avesCaidasAlSuelo = 0
+    var nivelActual = 1
+
+    method avesAtrapadas() = avesAtrapadas
+    method avesCaidasAlSuelo() = avesCaidasAlSuelo
+    method nivelActual() = nivelActual
+
+    method metaAves() = if (nivelActual == 1) 15 else 30
+    method maxCaidas() = 5
+    method hayViento() = nivelActual == 2
+    method tickCaida() = if (nivelActual == 1) 350 else 280
+    method tickSpawn() = if (nivelActual == 1) 1100 else 800
 
     method iniciar() {
         game.clear() 
         avesEnPantalla.clear() 
+        avesAtrapadas = 0
+        avesCaidasAlSuelo = 0
+        nivelActual = 1
 
+        self.cargarNivel()
+    }
+    method cargarNivel() {
         fondoGameplay.visual().addVisual()
         game.addVisual(cuidadores)
 
@@ -27,11 +46,19 @@ object juego {
         keyboard.right().onPressDo({ cuidadores.moverALaDerecha() })
         keyboard.z().onPressDo({ self.volverAlMenu() }) 
 
-        game.onTick(350, "caidaAves", { avesEnPantalla.forEach({ a => a.caer() }) })
-        game.onTick(1100, "spawnAves", { self.aparecerAve() })
+        game.onTick(self.tickCaida(), "caidaAves", { avesEnPantalla.forEach({ a => a.caer() }) })
+        game.onTick(self.tickSpawn(), "spawnAves", { self.aparecerAve() })
         game.onTick(700, "pestañeo", { avesEnPantalla.forEach({ a => a.pestañear() }) })
 
+        if (self.hayViento()) {
+            game.onTick(1000, "viento", { self.aplicarViento() })
+        }
+
         self.configurarColisiones()
+    }
+
+    method aplicarViento() {
+        avesEnPantalla.forEach({ ave => ave.empujarPorViento() })
     }
 
     method aparecerAve() {
@@ -69,7 +96,64 @@ object juego {
         return false
     }
 
+    method registrarAveAtrapada() {
+        avesAtrapadas += 1
+        if (avesAtrapadas >= self.metaAves()) {
+            self.ganarNivel()
+        }
+    }
+
+    method registrarAveCaida() {
+        avesCaidasAlSuelo += 1
+        if (avesCaidasAlSuelo >= self.maxCaidas()) {
+            self.gameOver()
+        }
+    }
+
+    method ganarNivel() {
+        self.detenerTicks()
+        avesEnPantalla.asList().forEach({ ave => if (game.hasVisual(ave)) { self.removerAve(ave) } })
+        avesEnPantalla.clear()
+        if (nivelActual == 1) {
+            pantallaNivel2.visual().addVisual()
+            game.schedule(2500, {
+                pantallaNivel2.visual().removeVisual()
+                game.clear()
+                nivelActual = 2
+                avesAtrapadas = 0
+                avesCaidasAlSuelo = 0
+                self.cargarNivel()
+            })
+        } else {
+            self.mostrarPantallaFinal(pantallaVictoria)
+        }
+    }
+
+    method gameOver() {
+        self.detenerTicks()
+        avesEnPantalla.asList().forEach({ ave => if (game.hasVisual(ave)) { self.removerAve(ave) } })
+        avesEnPantalla.clear()
+        self.mostrarPantallaFinal(pantallaGameOver)
+    }
+
+    method mostrarPantallaFinal(pantalla) {
+        game.clear()
+        pantalla.visual().addVisual()
+        keyboard.enter().onPressDo({ 
+            pantalla.visual().removeVisual()
+            self.volverAlMenu() })
+    }
+
+    method detenerTicks() {
+        game.removeTickEvent("caidaAves")
+        game.removeTickEvent("spawnAves")
+        game.removeTickEvent("pestañeo")
+        game.removeTickEvent("chequeoAtrapadas")
+        game.removeTickEvent("viento")
+    }
+
     method volverAlMenu() {
+        self.detenerTicks()
         game.clear() 
         menuPrincipal.cargar() 
     }
@@ -77,4 +161,16 @@ object juego {
 
 object fondoGameplay {
     const property visual = new Visual(image = "fondoEcoparque.png", position = game.at(0,0))
+}
+
+object pantallaNivel2 {
+    const property visual = new Visual(image = "pantallaNivel2.png", position = game.at(0,0))
+}
+
+object pantallaGameOver {
+    const property visual = new Visual(image = "pantallaGameOver.png", position = game.at(0,0))
+}
+
+object pantallaVictoria {
+    const property visual = new Visual(image = "pantallaVictoria.png", position = game.at(0,0))
 }

@@ -31,12 +31,13 @@ class Ave {
     method serAtrapada() {
         juego.removerAve(self)
         game.removeVisual(self)
+        juego.registrarAveAtrapada()
     }
 
     method morirEnSuelo() {
         self.estado("Muerto") 
         juego.removerAve(self) 
-        
+        juego.registrarAveCaida()
         game.schedule(700, {
             game.removeVisual(self)
         })
@@ -51,6 +52,16 @@ class Ave {
 
     method pestañear() {
         estado = if (estado == "OjoAbierto") "OjoCerrado" else "OjoAbierto"
+    }
+
+    method empujarPorViento() {
+        const dir = (0..1).anyOne() 
+        if (dir == 0 and position.x() > 4) {
+            position = position.left(1)
+        } 
+        if (dir == 1 and position.x() < game.width() - 4) {
+            position = position.right(1)
+        }
     }
 }
 
