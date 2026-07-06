@@ -1,6 +1,7 @@
 import wollok.game.*
 import cuidadores.*
 import juego.*
+import interfaces.*
 
 class Ave {
     var property position
@@ -58,9 +59,15 @@ class Ave {
         const dir = (0..1).anyOne() 
         if (dir == 0 and position.x() > 4) {
             position = position.left(1)
+            const efectoViento = new Visual(image = "vientoIzquierda.png", position = position)
+            game.addVisual(efectoViento)
+            game.schedule(400, { game.removeVisual(efectoViento) })
         } 
         if (dir == 1 and position.x() < game.width() - 4) {
             position = position.right(1)
+            const efectoViento = new Visual(image = "vientoDerecha.png", position = position)
+            game.addVisual(efectoViento)
+            game.schedule(400, { game.removeVisual(efectoViento) })
         }
     }
 }
