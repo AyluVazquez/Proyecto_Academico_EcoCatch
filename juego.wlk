@@ -14,8 +14,8 @@ object juego {
         game.addVisual(cuidadores)
 
         //Agrego las visuales de los contadores
-        //game.addVisual(contadorVidas)
-        //game.addVisual(contadorAves)
+        game.addVisual(contadorVidas)
+        game.addVisual(contadorAves)
 
         game.addVisual(celdaBlanca)
         keyboard.w().onPressDo({ celdaBlanca.moverArriba() })
