@@ -16,12 +16,30 @@ object cuidadores {
     }
 
     method moverALaIzquierda() {
-        if(self.puedeMoverALaIzquierda())
+        if(self.puedeMoverALaIzquierda()) {
             position = position.left(2)
+            redInvisible.moverALaIzquierda()
+        }
     }
 
     method moverALaDerecha() {
-        if(self.puedeMoverALaDerecha())
+        if(self.puedeMoverALaDerecha()) {
             position = position.right(2)
+            redInvisible.moverALaDerecha()
+        }
+    }
+}
+
+object redInvisible {
+    var property position = game.at(15, 0) 
+
+    method image() = "invisible.png" 
+
+    method moverALaIzquierda() {
+        position = position.left(2)
+    }
+
+    method moverALaDerecha() {
+        position = position.right(2)
     }
 }

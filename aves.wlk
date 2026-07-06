@@ -1,23 +1,89 @@
 import wollok.game.*
+import cuidadores.*
+import juego.*
 
-object condor {
-    var property position = game.at(20, 3)
-    method image() = "condorOjoAbierto.png"
+class Ave {
+    var property position
+    var property estado = "OjoAbierto" 
+    
+    method peso()
+    method rareza() 
+    method especie() 
+    method alturaSuelo() 
+    method alturaRed() 
+
+    method image() = self.especie() + estado + ".png"
+
+    method caer() {
+        position = position.down(self.peso())
+        
+        if (not juego.intentarAtrapar(self)) {
+            self.verificarSiTocoSuelo()
+        }
+    }
+
+    method estaEnElSuelo() = position.y() <= self.alturaSuelo()
+
+    method estaEnRangoDe(red) {
+        return (position.x() - red.position().x()).abs() <= 2
+    }
+
+    method serAtrapada() {
+        juego.removerAve(self)
+        game.removeVisual(self)
+    }
+
+    method morirEnSuelo() {
+        self.estado("Muerto") 
+        juego.removerAve(self) 
+        
+        game.schedule(700, {
+            game.removeVisual(self)
+        })
+    }
+
+    method verificarSiTocoSuelo() {
+        if (self.estaEnElSuelo()) {
+            position = game.at(position.x(), self.alturaSuelo())
+            self.morirEnSuelo()
+        }
+    }
+
+    method pestañear() {
+        estado = if (estado == "OjoAbierto") "OjoCerrado" else "OjoAbierto"
+    }
 }
 
-object flamenco {
-    var property position = game.at(8, 6)
-    method image() = "flamencoOjoAbierto.png"
+class Condor inherits Ave {
+    override method peso() = 3       
+    override method rareza() = 2     
+    override method especie() = "condor"
+    override method alturaSuelo() = 0  
+    override method alturaRed() = 0
 }
 
-object guacamayo {
-    var property position = game.at(14, 8)
-    method image() = "guacamayoOjoAbierto.png"
+class Guacamayo inherits Ave {
+    override method peso() = 2     
+    override method rareza() = 5     
+    override method especie() = "guacamayo"
+    override method alturaSuelo() = 0  
+    override method alturaRed() = 0 
 }
 
-object colibri {
-    var property position = game.at(15, 5)
-    method image() = "colibriOjoAbierto.png"
+class Colibri inherits Ave {
+    override method peso() = 2 
+    override method rareza() = 8     
+    override method especie() = "colibri" 
+    override method alturaSuelo() = 0  
+    override method alturaRed() = 0 
+}
+
+class Flamenco inherits Ave {
+    override method peso() = 2 
+    override method rareza() = 7     
+    override method especie() = "flamenco" 
+    override method alturaSuelo() = 0  
+    override method alturaRed() = 0
 }
 
 //A los contadores los agregué para testear:
