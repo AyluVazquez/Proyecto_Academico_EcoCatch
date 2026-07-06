@@ -1,7 +1,7 @@
 import wollok.game.*
 object caca1 {
     var property position = game.at(14, 12)
-    method image() = "caca1(xl).png"
+    method image() = "caca1.png"
 }
 
 object caca2 {

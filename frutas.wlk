@@ -6,7 +6,7 @@ object mandarina {
 
 object calafate {
     var property position = game.at(20, 8)
-    method image() = "calafate(xl).png"
+    method image() = "calafate.png"
 }
 
 object corazon {
