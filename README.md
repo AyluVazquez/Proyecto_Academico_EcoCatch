@@ -100,20 +100,19 @@ Attanasio Facundo: Mecánicas de aves, interfaces de usuario
 * Aporte de interfaces de usuario
 
 
-Maceiro Milagros: Obstáculos y Power-ups
+Maceiro Milagros: Obstáculos y Power-ups 
 
-* Crear el obstáculo caca de pájaro
+* Crear las superclases PowerUp y Obstáculo junto con sus subclases.
+* Implementar el spawn, la caída y la eliminación de obstáculos y power-ups.
+* Configurar una mayor frecuencia de aparición de power-ups en el nivel 2.
+* Implementar los efectos de colisión mediante polimorfismo:
 
-* Crear power-ups frutas y corazón de vida
+            • Reducción temporal de velocidad.
 
-* Implementar los efectos de colisiones:
-
-              • Reducción de velocidad 
-
-              • Aumento temporal de velocidad
-
-              • Recuperación de vidas
+            • Aumento temporal de velocidad.
             
+            • Recuperación de vidas.
+
 
 Suarez Rocío: Sonido del juego.
 

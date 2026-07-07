@@ -15,13 +15,11 @@ object juego {
     var avesAtrapadas = 0
     var avesCaidasAlSuelo = 0
     var nivelActual = 1
-    var puntaje = 0
     var vidas = 5
 
     method avesAtrapadas() = avesAtrapadas
     method avesCaidasAlSuelo() = avesCaidasAlSuelo
     method nivelActual() = nivelActual
-    method puntaje() = puntaje
     method vidas() = vidas
 
     method configNivel() = if (nivelActual == 1) nivel1 else nivel2
