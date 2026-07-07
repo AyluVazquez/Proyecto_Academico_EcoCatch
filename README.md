@@ -43,7 +43,7 @@ Frecuencia de Aparición (Spawn Rate): Los objetos caen desde posiciones X aleat
 
 El juego cuenta con un set de assets interactivos:
 
-Aves para Rescatar 
+Aves para Rescatar:
 
 Cóndor andino (Vultur gryphus): Rareza alta. Cae rápido por su peso, pero rescatarlo otorga el máximo puntaje.
 
@@ -57,8 +57,9 @@ Coscoroba (Coscoroba coscoroba): Rareza común. Al igual que el Flamenco Austral
 
 Cardenal común (Paroaria coronata): Dificultad alta. Comparte la mecánica del Picaflor verde, presentando un comportamiento de caída rápido y movimientos imprevistos que ponen a prueba la velocidad de reacción del jugador.
 
-Obstáculos y Power-ups
-Caca de Pájaro (Obstáculo): Cae del cielo de forma aleatoria. Si toca la red, reduce temporalmente la velocidad de movimiento de los cuidadores por 3 segundos.
+Obstáculos y Power-ups:
+
+Caca de Ave (Obstáculo): Cae del cielo de forma aleatoria. Si toca la red, reduce temporalmente la velocidad de movimiento de los cuidadores por 3 segundos.
 
 Fruta (Velocidad): Al ser atrapada, anula el efecto de la caca y otorga un aumento temporal de velocidad (speed-boost).
 
