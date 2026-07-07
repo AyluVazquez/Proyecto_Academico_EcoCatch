@@ -86,8 +86,8 @@ class Guacamayo inherits Ave {
 }
 
 class Colibri inherits Ave {
-    override method peso() = 2 
-    override method rareza() = 8     
+    override method peso() = 1 
+    override method rareza() = 6     
     override method especie() = "colibri" 
     override method alturaSuelo() = 0  
     override method alturaRed() = 0 
@@ -111,7 +111,7 @@ class Coscoroba inherits Ave {
 
 class Cardenal inherits Ave {
     override method peso() = 1 
-    override method rareza() = 9
+    override method rareza() = 6
     override method especie() = "cardenal" 
     override method alturaSuelo() = 0
     override method alturaRed() = 0
