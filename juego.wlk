@@ -5,16 +5,24 @@ import interfaces.*
 import nivel1.*
 import nivel2.*
 import viento.*
+import powerUps.*
+import obstaculos.*
 
 object juego {
     const avesEnPantalla = [] 
+    const powerUps = []
+    const cacas = []
     var avesAtrapadas = 0
     var avesCaidasAlSuelo = 0
     var nivelActual = 1
+    var puntaje = 0
+    var vidas = 5
 
     method avesAtrapadas() = avesAtrapadas
     method avesCaidasAlSuelo() = avesCaidasAlSuelo
     method nivelActual() = nivelActual
+    method puntaje() = puntaje
+    method vidas() = vidas
 
     method configNivel() = if (nivelActual == 1) nivel1 else nivel2
     method metaAves() = self.configNivel().metaAves()
@@ -22,6 +30,7 @@ object juego {
     method hayViento() = self.configNivel().hayViento()
     method tickCaida() = self.configNivel().tickCaida()
     method tickSpawn() = self.configNivel().tickSpawn()
+    method tickPowerUps() = self.configNivel().tickPowerUps()
 
     method iniciar() {
         nivelActual = 1
@@ -30,9 +39,12 @@ object juego {
 
     method prepararEIniciarNivel() {
         self.detenerTicks()
-        avesEnPantalla.clear() 
+        avesEnPantalla.clear()
+        powerUps.clear()
+        cacas.clear()
         avesAtrapadas = 0
         avesCaidasAlSuelo = 0
+        vidas = 5
 
         self.cargarNivel()
     }
@@ -56,6 +68,10 @@ object juego {
         game.onTick(self.tickCaida(), "caidaAves", { avesEnPantalla.forEach({ a => a.caer() }) })
         game.onTick(self.tickSpawn(), "spawnAves", { self.aparecerAve() })
         game.onTick(700, "pestañeo", { avesEnPantalla.forEach({ a => a.pestañear() }) })
+        game.onTick(self.tickPowerUps(), "spawnPowerUps", { self.aparecerPowerUp() })        
+        game.onTick(3500, "spawnCacas", { self.aparecerCaca() })
+        game.onTick(250, "caidaPowerUps", { powerUps.forEach({ p => p.caer() }) })
+        game.onTick(250, "caidaCacas", {cacas.forEach({ c => c.caer() }) })
 
         if (self.hayViento()) {
             game.onTick(5000, "viento", { viento.activar(avesEnPantalla) })
@@ -63,8 +79,6 @@ object juego {
 
         self.configurarColisiones()
     }
-
-
 
     method aparecerAve() {
         const x = (4 .. game.width() - 4).anyOne()
@@ -99,6 +113,8 @@ object juego {
     method configurarColisiones() {
         game.onTick(50, "chequeoAtrapadas", {
             avesEnPantalla.forEach({ ave => self.intentarAtrapar(ave) })
+            powerUps.asList().forEach({ p => self.intentarPowerUp(p) })
+            cacas.asList().forEach({ c => self.intentarCaca(c) })
         })
     }
 
@@ -122,6 +138,62 @@ object juego {
         avesCaidasAlSuelo += 1
         if (avesCaidasAlSuelo >= self.maxCaidas()) {
             self.gameOver()
+        }
+    }
+
+    method aparecerPowerUp() {
+    const x = (4 .. game.width() - 4).anyOne()
+    const posicionInicial = game.at(x, game.height() - 1)
+    const tipo = (1..3).anyOne()
+
+    const nuevoPowerUp = if (tipo == 1) new Mandarina(position = posicionInicial)
+            else if (tipo == 2) new Calafate(position = posicionInicial)
+            else new Corazon(position = posicionInicial)
+            powerUps.add(nuevoPowerUp)
+            game.addVisual(nuevoPowerUp)
+    }
+
+    method aparecerCaca() {
+    const x = (4 .. game.width() - 4).anyOne()
+    const posicionInicial = game.at(x, game.height() - 1)
+
+    const nueva = if ((1..2).anyOne() == 1) new Caca1(position = posicionInicial)
+            else new Caca2(position = posicionInicial)
+            cacas.add(nueva)
+            game.addVisual(nueva)
+   }
+
+    method intentarPowerUp(powerUp) {
+        if (powerUp.position().y() <= 0 && powerUp.position().x() >= redInvisible.position().x() &&
+            powerUp.position().x() <= redInvisible.position().x() + 3) {
+                powerUp.efectoDeColision()
+                game.removeVisual(powerUp)
+                powerUps.remove(powerUp)
+        }
+     }
+     
+    method intentarCaca(caca) {
+        if (caca.position().y() <= 0 && caca.position().x() >= redInvisible.position().x() &&
+           caca.position().x() <= redInvisible.position().x() + 3) {
+                caca.efectoDeColision()
+                game.removeVisual(caca)
+                cacas.remove(caca)
+        }
+    }
+
+    method removerPowerUp(powerUp) {
+        powerUps.remove(powerUp)
+        game.removeVisual(powerUp)
+    }  
+
+    method removerCaca(caca) {
+        cacas.remove(caca)
+        game.removeVisual(caca)
+    }
+
+    method recuperarVida() {
+        if (vidas < 5) {
+            vidas += 1
         }
     }
 
@@ -162,6 +234,10 @@ object juego {
         game.removeTickEvent("pestañeo") 
         game.removeTickEvent("chequeoAtrapadas") 
         game.removeTickEvent("viento") 
+        game.removeTickEvent("spawnPowerUps")
+        game.removeTickEvent("spawnCacas")
+        game.removeTickEvent("caidaPowerUps")
+        game.removeTickEvent("caidaCacas")
     }
 
     method volverAlMenu() {

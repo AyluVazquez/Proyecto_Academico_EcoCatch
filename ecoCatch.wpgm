@@ -2,6 +2,8 @@ import wollok.game.*
 import cuidadores.*
 import aves.*
 import juego.*
+import powerUps.*
+import obstaculos.*
 import interfaces.*
 import configuracion.*
 import nivel1.*

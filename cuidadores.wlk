@@ -2,6 +2,9 @@ import wollok.game.*
 
 object cuidadores {
     var property position = game.at(12, 0)
+    var velocidad = 2
+
+    method velocidad() = velocidad
 
     method image() {
         return "cuidadores.png"
@@ -17,16 +20,26 @@ object cuidadores {
 
     method moverALaIzquierda() {
         if(self.puedeMoverALaIzquierda()) {
-            position = position.left(2)
+            position = position.left(velocidad)
             redInvisible.moverALaIzquierda()
         }
     }
 
     method moverALaDerecha() {
         if(self.puedeMoverALaDerecha()) {
-            position = position.right(2)
+            position = position.right(velocidad)
             redInvisible.moverALaDerecha()
         }
+    }
+
+    method aumentarVelocidad() {
+        velocidad = 3
+        game.schedule(3000, {velocidad = 2})
+    }
+
+    method reducirVelocidad() {
+        velocidad = 1
+        game.schedule(3000, {velocidad = 2})
     }
 }
 
@@ -36,10 +49,10 @@ object redInvisible {
     method image() = "invisible.png" 
 
     method moverALaIzquierda() {
-        position = position.left(2)
+        position = position.left(cuidadores.velocidad())
     }
 
     method moverALaDerecha() {
-        position = position.right(2)
+        position = position.right(cuidadores.velocidad())
     }
 }
