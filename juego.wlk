@@ -12,7 +12,7 @@ object juego {
     method avesAtrapadas() = avesAtrapadas
     method avesCaidasAlSuelo() = avesCaidasAlSuelo
 
-    method metaAves() = if (nivelActual == 1) 15 else 30
+    method metaAves() = if (nivelActual == 1) 30 else 60
     method maxCaidas() = 5
     method hayViento() = nivelActual == 2
     method tickCaida() = if (nivelActual == 1) 350 else 280
@@ -69,13 +69,23 @@ object juego {
     method aparecerAve() {
         const x = (4 .. game.width() - 4).anyOne()
         const posicionInicial = game.at(x, game.height() - 1)
-        const tipo = (1..4).anyOne()
+        var maxOpciones = 4 
+
+        if (nivelActual == 1) {
+            maxOpciones = 4
+        } else {
+            maxOpciones = 6
+        }
+
+        const tipo = (1 .. maxOpciones).anyOne()
 
         const nuevaAve = if (tipo == 1) new Condor(position = posicionInicial)
                   else if (tipo == 2) new Guacamayo(position = posicionInicial)
                   else if (tipo == 3) new Colibri(position = posicionInicial)
-                  else new Flamenco(position = posicionInicial)
-                  
+                  else if (tipo == 4) new Flamenco(position = posicionInicial)
+                  else if (tipo == 5) new Coscoroba(position = posicionInicial) 
+                  else new Cardenal(position = posicionInicial)
+
         if (nuevaAve.rareza() >= (1..10).anyOne()) {
             avesEnPantalla.add(nuevaAve)
             game.addVisual(nuevaAve)

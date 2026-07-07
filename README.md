@@ -11,13 +11,19 @@ Un día cualquiera en el Ecoparque de Buenos Aires, mientras el equipo de cuidad
 - Vazquez Aylén Adriana
 - Maceiro Milagros Jasmín
 - Suarez Rocío Guadalupe
-- Farias Alejandro David
 - Bistuer Nicolás Ariel
 
 
 ## Capturas
 
-(agregar)
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
+![alt text](image-4.png)
+![alt text](image-5.png)
+![alt text](image-6.png)
+![alt text](image-7.png)
 
 ## Reglas de Juego / Instrucciones
 
@@ -35,16 +41,21 @@ Frecuencia de Aparición (Spawn Rate): Los objetos caen desde posiciones X aleat
 
 ## Elementos del Juego y Sistema de Puntuación
 
-El juego cuenta con un set de 9 assets interactivos:
+El juego cuenta con un set de assets interactivos:
 
-Aves para Rescatar (Puntos)
-Cóndor Andino: Rareza alta. Cae rápido por su peso, pero rescatarlo otorga el máximo puntaje (+100 pts).
+Aves para Rescatar 
 
-Guacamayo Rojo: Rareza alta. Su aparición es rarísima y cae con una trayectoria veloz (+80 pts).
+Cóndor andino (Vultur gryphus): Rareza alta. Cae rápido por su peso, pero rescatarlo otorga el máximo puntaje.
 
-Picaflor Verde: Dificultad alta. Su caída es rápida y errática, exigiendo muchos reflejos (+50 pts).
+Guacamayo Rojo: Rareza alta. Su aparición es rarísima y cae con una trayectoria veloz.
 
-Flamenco Austral: Rareza común. Cae a una velocidad estándar y constante para mantener el ritmo del juego (+10 pts).
+Picaflor verde (Chlorostilbon lucidus): Dificultad alta. Su caída es rápida y errática, exigiendo muchos reflejos.
+
+Flamenco Austral: Rareza común. Cae a una velocidad estándar y constante para mantener el ritmo del juego.
+
+Coscoroba (Coscoroba coscoroba): Rareza común. Al igual que el Flamenco Austral, mantiene una velocidad estándar y constante en su descenso.
+
+Cardenal común (Paroaria coronata): Dificultad alta. Comparte la mecánica del Picaflor verde, presentando un comportamiento de caída rápido y movimientos imprevistos que ponen a prueba la velocidad de reacción del jugador.
 
 Obstáculos y Power-ups
 Caca de Pájaro (Obstáculo): Cae del cielo de forma aleatoria. Si toca la red, reduce temporalmente la velocidad de movimiento de los cuidadores por 3 segundos.
@@ -61,13 +72,13 @@ Vazquez Aylén: Movimientos, interfaces y arte del juego.
 * Implementar el movimiento horizontal de los cuidadores
 * ⁠Implementar las interfaces del juego:
              • Vidas (corazones)
-             • Puntaje
              • Menú
              • Pantallas del juego
+             • Implementar Aves del segundo nivel.
 * Diseñar y organizar los assets del juego:
              • Sprites
-             • Fondo del Ecoparque
-             • Elementos visuales
+             • Fondos del juego
+             • Elementos visuales e UI/UX
 
 Attanasio Facundo: Mecánicas de aves, vidas o puntajes
 
@@ -75,8 +86,7 @@ Attanasio Facundo: Mecánicas de aves, vidas o puntajes
 * Implementar los comportamientos:
              • Velocidad de caída
              • Dificultad
-             • Puntaje otorgado
-* Implementar el sistema de vida || sistema de puntuación
+* Aporte de interfaces de usuario
 
 Maceiro Milagros: Obstáculos y Power-ups
 
@@ -102,4 +112,4 @@ Bistuer Nicolas: Nivel 2 y viento en el juego.
 
 - Objetos I - Comisión 5
 - Versión de wollok
-- Una vez terminado, no tenemos problemas en que el repositorio sea público / queremos manternerlo privado
+- Una vez terminado, no tenemos problemas en que el repositorio sea público.

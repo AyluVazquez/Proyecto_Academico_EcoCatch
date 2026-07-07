@@ -104,6 +104,22 @@ class Flamenco inherits Ave {
     override method alturaRed() = 0
 }
 
+class Coscoroba inherits Ave {
+    override method peso() = 2 
+    override method rareza() = 6
+    override method especie() = "coscoroba" 
+    override method alturaSuelo() = 0
+    override method alturaRed() = 0
+}
+
+class Cardenal inherits Ave {
+    override method peso() = 1 
+    override method rareza() = 9
+    override method especie() = "cardenal" 
+    override method alturaSuelo() = 0
+    override method alturaRed() = 0
+}
+
 
 
 //A los contadores los agregué para testear:
