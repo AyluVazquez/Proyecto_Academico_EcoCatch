@@ -55,21 +55,18 @@ class Ave {
         estado = if (estado == "OjoAbierto") "OjoCerrado" else "OjoAbierto"
     }
 
-    method empujarPorViento() {
-        const dir = (0..1).anyOne() 
-        if (dir == 0 and position.x() > 4) {
+    method empujarIzquierda() {
+        if (position.x() > 4) {
             position = position.left(1)
-            const efectoViento = new Visual(image = "vientoIzquierda.png", position = position)
-            game.addVisual(efectoViento)
-            game.schedule(400, { game.removeVisual(efectoViento) })
-        } 
-        if (dir == 1 and position.x() < game.width() - 4) {
-            position = position.right(1)
-            const efectoViento = new Visual(image = "vientoDerecha.png", position = position)
-            game.addVisual(efectoViento)
-            game.schedule(400, { game.removeVisual(efectoViento) })
         }
     }
+    
+    method empujarDerecha() {
+        if (position.x() < game.width() - 4) {
+            position = position.right(1)
+        }
+    }
+    
 }
 
 class Condor inherits Ave {

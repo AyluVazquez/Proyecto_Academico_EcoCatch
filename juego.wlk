@@ -2,21 +2,26 @@ import wollok.game.*
 import cuidadores.*
 import aves.*
 import interfaces.*
+import nivel1.*
+import nivel2.*
+import viento.*
 
 object juego {
     const avesEnPantalla = [] 
     var avesAtrapadas = 0
     var avesCaidasAlSuelo = 0
-    var property nivelActual = 1
+    var nivelActual = 1
 
     method avesAtrapadas() = avesAtrapadas
     method avesCaidasAlSuelo() = avesCaidasAlSuelo
+    method nivelActual() = nivelActual
 
-    method metaAves() = if (nivelActual == 1) 30 else 60
-    method maxCaidas() = 5
-    method hayViento() = nivelActual == 2
-    method tickCaida() = if (nivelActual == 1) 350 else 280
-    method tickSpawn() = if (nivelActual == 1) 1100 else 800
+    method configNivel() = if (nivelActual == 1) nivel1 else nivel2
+    method metaAves() = self.configNivel().metaAves()
+    method maxCaidas() = self.configNivel().maxCaidas()
+    method hayViento() = self.configNivel().hayViento()
+    method tickCaida() = self.configNivel().tickCaida()
+    method tickSpawn() = self.configNivel().tickSpawn()
 
     method iniciar() {
         nivelActual = 1
@@ -33,11 +38,8 @@ object juego {
     }
 
     method cargarNivel() {
-        if (nivelActual == 1) {
-            fondoNivel1.visual().addVisual()
-        } else {
-            fondoNivel2.visual().addVisual()
-        }
+        const fondo = new Visual(image = self.configNivel().fondo(), position = game.at(0,0))
+        fondo.addVisual()
         
         game.addVisual(cuidadores)
 
@@ -56,15 +58,13 @@ object juego {
         game.onTick(700, "pestañeo", { avesEnPantalla.forEach({ a => a.pestañear() }) })
 
         if (self.hayViento()) {
-            game.onTick(1000, "viento", { self.aplicarViento() })
+            game.onTick(5000, "viento", { viento.activar(avesEnPantalla) })
         }
 
         self.configurarColisiones()
     }
 
-    method aplicarViento() {
-        avesEnPantalla.forEach({ ave => ave.empujarPorViento() })
-    }
+
 
     method aparecerAve() {
         const x = (4 .. game.width() - 4).anyOne()
