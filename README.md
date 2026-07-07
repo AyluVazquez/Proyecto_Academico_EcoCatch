@@ -117,7 +117,6 @@ Maceiro Milagros: Obstáculos y Power-ups
 
 Suarez Rocío: Controles y sonido del juego.
 
-* Implementar la configuración de teclas de la interfaz
 * Agregar sonidos del juego
 
 Bistuer Nicolas: Nivel 2 y viento en el juego.
