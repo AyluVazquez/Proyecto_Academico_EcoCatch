@@ -72,31 +72,50 @@ Vazquez Aylén: Movimientos, interfaces y arte del juego.
 
 * Implementar el movimiento horizontal de los cuidadores
 * ⁠Implementar las interfaces del juego:
+
              • Vidas (corazones)
+
              • Menú
+
              • Pantallas del juego
+
              • Implementar Aves del segundo nivel.
+
 * Diseñar y organizar los assets del juego:
+
              • Sprites
+
              • Fondos del juego
+
              • Elementos visuales e UI/UX
 
-Attanasio Facundo: Mecánicas de aves, vidas o puntajes
+
+Attanasio Facundo: Mecánicas de aves, interfaces de usuario
 
 * Crear la súper clase de Aves y sus subclases de especies
 * Implementar los comportamientos:
+
              • Velocidad de caída
+
              • Dificultad
+
 * Aporte de interfaces de usuario
+
 
 Maceiro Milagros: Obstáculos y Power-ups
 
 * Crear el obstáculo caca de pájaro
+
 * Crear power-ups frutas y corazón de vida
+
 * Implementar los efectos de colisiones:
+
               • Reducción de velocidad 
+
               • Aumento temporal de velocidad
+
               • Recuperación de vidas
+            
 
 Suarez Rocío: Controles y sonido del juego.
 
@@ -107,6 +126,7 @@ Bistuer Nicolas: Nivel 2 y viento en el juego.
 
 * Implementar el nivel 2 donde aumenta la cantidad de aves a rescatar y la velocidad de caida de las aves.
 * Implementar el viento como comportamiento:
+
              • Desplazamiento de la aves hacia la izquierda o derecha aleatoriamente, aumentando la dificultad.
 
 ## Otros
