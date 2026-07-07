@@ -7,11 +7,10 @@ object juego {
     const avesEnPantalla = [] 
     var avesAtrapadas = 0
     var avesCaidasAlSuelo = 0
-    var nivelActual = 1
+    var property nivelActual = 1
 
     method avesAtrapadas() = avesAtrapadas
     method avesCaidasAlSuelo() = avesCaidasAlSuelo
-    method nivelActual() = nivelActual
 
     method metaAves() = if (nivelActual == 1) 15 else 30
     method maxCaidas() = 5
@@ -20,32 +19,38 @@ object juego {
     method tickSpawn() = if (nivelActual == 1) 1100 else 800
 
     method iniciar() {
-        game.clear() 
+        nivelActual = 1
+        self.prepararEIniciarNivel()
+    }
+
+    method prepararEIniciarNivel() {
+        self.detenerTicks()
         avesEnPantalla.clear() 
         avesAtrapadas = 0
         avesCaidasAlSuelo = 0
-        nivelActual = 1
 
         self.cargarNivel()
     }
+
     method cargarNivel() {
-        fondoGameplay.visual().addVisual()
+        if (nivelActual == 1) {
+            fondoNivel1.visual().addVisual()
+        } else {
+            fondoNivel2.visual().addVisual()
+        }
+        
         game.addVisual(cuidadores)
 
-        //Agrego las visuales de los contadores
-        game.addVisual(contadorVidas)
-        game.addVisual(contadorAves)
+        // Marcadores dinámicos
+        //game.addVisual(marcadorVidas)
+        //game.addVisual(marcadorAves)
 
-        game.addVisual(celdaBlanca)
-        keyboard.w().onPressDo({ celdaBlanca.moverArriba() })
-        keyboard.s().onPressDo({ celdaBlanca.moverAbajo() })
-        keyboard.a().onPressDo({ celdaBlanca.moverIzquierda() })
-        keyboard.d().onPressDo({ celdaBlanca.moverDerecha() })
-
+        // Controles del cuidador
         keyboard.left().onPressDo({ cuidadores.moverALaIzquierda() })
         keyboard.right().onPressDo({ cuidadores.moverALaDerecha() })
         keyboard.z().onPressDo({ self.volverAlMenu() }) 
 
+        // Ticks de gameplay
         game.onTick(self.tickCaida(), "caidaAves", { avesEnPantalla.forEach({ a => a.caer() }) })
         game.onTick(self.tickSpawn(), "spawnAves", { self.aparecerAve() })
         game.onTick(700, "pestañeo", { avesEnPantalla.forEach({ a => a.pestañear() }) })
@@ -112,44 +117,41 @@ object juego {
 
     method ganarNivel() {
         self.detenerTicks()
-        avesEnPantalla.asList().forEach({ ave => if (game.hasVisual(ave)) { self.removerAve(ave) } })
-        avesEnPantalla.clear()
+        game.clear()
         if (nivelActual == 1) {
-            pantallaNivel2.visual().addVisual()
-            game.schedule(2500, {
-                pantallaNivel2.visual().removeVisual()
-                game.clear()
-                nivelActual = 2
-                avesAtrapadas = 0
-                avesCaidasAlSuelo = 0
-                self.cargarNivel()
-            })
+            menuFinNivel1.cargar()
         } else {
-            self.mostrarPantallaFinal(pantallaVictoria)
+            menuGanar.cargar()
         }
+    }
+
+    method pasarANivel2() {
+        game.clear() 
+        nivelActual = 2
+        self.prepararEIniciarNivel()
+    }
+
+    method recomenzarNivelActual() {
+        self.prepararEIniciarNivel()
     }
 
     method gameOver() {
         self.detenerTicks()
-        avesEnPantalla.asList().forEach({ ave => if (game.hasVisual(ave)) { self.removerAve(ave) } })
-        avesEnPantalla.clear()
-        self.mostrarPantallaFinal(pantallaGameOver)
-    }
-
-    method mostrarPantallaFinal(pantalla) {
         game.clear()
-        pantalla.visual().addVisual()
-        keyboard.enter().onPressDo({ 
-            pantalla.visual().removeVisual()
-            self.volverAlMenu() })
+        
+        if (nivelActual == 1) {
+            menuReintentarNivel1.cargar()
+        } else {
+            menuReintentarNivel2.cargar()
+        }
     }
 
-    method detenerTicks() {
-        game.removeTickEvent("caidaAves")
-        game.removeTickEvent("spawnAves")
-        game.removeTickEvent("pestañeo")
-        game.removeTickEvent("chequeoAtrapadas")
-        game.removeTickEvent("viento")
+    method detenerTicks() { 
+        game.removeTickEvent("caidaAves") 
+        game.removeTickEvent("spawnAves") 
+        game.removeTickEvent("pestañeo") 
+        game.removeTickEvent("chequeoAtrapadas") 
+        game.removeTickEvent("viento") 
     }
 
     method volverAlMenu() {
@@ -159,18 +161,10 @@ object juego {
     }
 }
 
-object fondoGameplay {
+object fondoNivel1 {
     const property visual = new Visual(image = "fondoEcoparque.png", position = game.at(0,0))
 }
 
-object pantallaNivel2 {
-    const property visual = new Visual(image = "pantallaNivel2.png", position = game.at(0,0))
-}
-
-object pantallaGameOver {
-    const property visual = new Visual(image = "pantallaGameOver.png", position = game.at(0,0))
-}
-
-object pantallaVictoria {
-    const property visual = new Visual(image = "pantallaVictoria.png", position = game.at(0,0))
+object fondoNivel2 {
+    const property visual = new Visual(image = "fondoNivel2.png", position = game.at(0,0))
 }

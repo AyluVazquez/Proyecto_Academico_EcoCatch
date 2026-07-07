@@ -104,6 +104,8 @@ class Flamenco inherits Ave {
     override method alturaRed() = 0
 }
 
+
+
 //A los contadores los agregué para testear:
 object contadorVidas {
     var property position = game.at(26, 12)

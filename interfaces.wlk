@@ -37,8 +37,6 @@ class BotonMenu {
     }
 }
 
-
-
 object menuPrincipal {
     const property fondo = new Visual(image = "fondoMenuPrincipal.png")
     const property huellaCursor = new Visual(image = "huella.png", position = game.at(10, 4))
@@ -61,7 +59,6 @@ object menuPrincipal {
         self.actualizarCursor()
         huellaCursor.addVisual()
 
-        // TECLAS DEL MENU
         keyboard.down().onPressDo({ self.bajar() })
         keyboard.up().onPressDo({ self.subir() })
         keyboard.enter().onPressDo({ self.seleccionar() })
@@ -94,7 +91,6 @@ object menuPrincipal {
 
     method actualizarCursor() {
         const opcionActual = self.botonesDelMenu().get(indiceActual)
-
         huellaCursor.position(game.at(10, opcionActual.posicionY()))
     }
 
@@ -108,7 +104,6 @@ object menuComoJugar {
 
     method cargar() {
         visual.addVisual()
-        
         keyboard.c().onPressDo({ self.volver() })
     }
 
@@ -123,7 +118,6 @@ object menuCreditos {
 
     method cargar() {
         visual.addVisual()
-        
         keyboard.x().onPressDo({ self.volver() })
     }
 
@@ -133,25 +127,65 @@ object menuCreditos {
     }
 }
 
+
+object menuFinNivel1 {
+    const property visual = new Visual(image = "menuFinNivel1.png", position = game.at(0,0))
+
+    method cargar() {
+        visual.addVisual()
+        keyboard.num2().onPressDo({ 
+            game.clear()
+            pantallaTransicionNivel2.cargar() 
+        })
+    }
+}
+
+object pantallaTransicionNivel2 {
+    const property visual = new Visual(image = "transicionNivel2.png", position = game.at(0,0))
+
+    method cargar() {
+        visual.addVisual()
+        game.schedule(3000, {
+            juego.pasarANivel2() 
+        })
+    }
+}
+class MenuReintentarBase {
+    const property visual
+
+    method cargar() {
+        visual.addVisual()
+        keyboard.r().onPressDo({ 
+            game.clear()
+            juego.recomenzarNivelActual() 
+        })
+    }
+}
+
+object menuReintentarNivel1 inherits MenuReintentarBase(visual = new Visual(image = "menuReintentarNivel1.png", position = game.at(0,0))) {}
+object menuReintentarNivel2 inherits MenuReintentarBase(visual = new Visual(image = "menuReintentarNivel2.png", position = game.at(0,0))) {}
+
+object menuGanar {
+    const property visual = new Visual(image = "menuGanar.png", position = game.at(0,0))
+
+    method cargar() {
+        visual.addVisual()
+        keyboard.v().onPressDo({
+            game.clear()
+            menuPrincipal.cargar()
+        })
+    }
+}
+
+
 object celdaBlanca {
     var property position = game.center()
     var property image = "cuadraditoBlanco.png"
 
     method text() = position.x().toString() + "," + position.y().toString()
 
-    method moverArriba() {
-         position = game.at(position.x(), position.y() + 1) 
-         }
-
-    method moverAbajo() { 
-        position = game.at(position.x(), position.y() - 1) 
-        }
-
-    method moverIzquierda() { 
-        position = game.at(position.x() - 1, position.y()) 
-        }
-
-    method moverDerecha() { 
-        position = game.at(position.x() + 1, position.y()) 
-        }
+    method moverArriba() { position = game.at(position.x(), position.y() + 1) }
+    method moverAbajo() { position = game.at(position.x(), position.y() - 1) }
+    method moverIzquierda() { position = game.at(position.x() - 1, position.y()) }
+    method moverDerecha() { position = game.at(position.x() + 1, position.y()) }
 }
