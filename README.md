@@ -73,8 +73,6 @@ Vazquez Aylén: Movimientos, interfaces y arte del juego.
 * Implementar el movimiento horizontal de los cuidadores
 * ⁠Implementar las interfaces del juego:
 
-             • Vidas (corazones)
-
              • Menú
 
              • Pantallas del juego
