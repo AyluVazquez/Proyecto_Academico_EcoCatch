@@ -115,9 +115,15 @@ Maceiro Milagros: Obstáculos y Power-ups
               • Recuperación de vidas
             
 
-Suarez Rocío: Controles y sonido del juego.
+Suarez Rocío: Sonido del juego.
 
 * Agregar sonidos del juego
+* ⁠Implementar las interfaces del gameplay:
+
+            • Vidas (Corazones)
+
+            • Contador de aves
+
 
 Bistuer Nicolas: Nivel 2 y viento en el juego.
 
