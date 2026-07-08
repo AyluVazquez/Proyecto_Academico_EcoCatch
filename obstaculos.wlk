@@ -4,7 +4,6 @@ import juego.*
 
 class Obstaculo {
     var property position
-    const property sonidoCaca = game.sound("caca.mp3") //ro
     method image()
     method caer() {
         position = position.down()
@@ -12,23 +11,34 @@ class Obstaculo {
     }
     method verificarSiTocoSuelo() {
         if (position.y() <= 0) {
-        sonidoCaca.play() //ro   
-        juego.removerCaca(self)
+        juego.removerObstaculo(self)
         }
     }
-    method efectoDeColision() {}
+    method efectoDeColision() {
+        cuidadores.reducirVelocidad()
+    }
+
+    method empujarIzquierda() {
+        if (position.x() > 4) {
+        position = position.left(1)
+        }
+    }
+    
+    method empujarDerecha() {
+        if (position.x() < game.width() - 4) {
+        position = position.right(1)
+        }
+    }
 }
 
 class Caca1 inherits Obstaculo {
    override method image() = "caca1.png"
-   override method efectoDeColision() {
-        cuidadores.reducirVelocidad()
-    }
 }
 
 class Caca2 inherits Obstaculo {
     override method image() = "caca2.png"
-    override method efectoDeColision() {
-        cuidadores.reducirVelocidad()
-    }
+}
+
+class Caca3 inherits Obstaculo {
+    override method image() = "caca3.png"
 }

@@ -2,14 +2,12 @@ import wollok.game.*
 
 import interfaces.*
 
-
-
 object viento {
 
     var visuales = []
     const property sonidoViento = game.sound("viento.mp3") //ro
 
-    method activar(avesEnPantalla) {
+    method activar(avesEnPantalla, powerUps, obstaculos) {
         sonidoViento.shouldLoop(true) //ro
         sonidoViento.play() //ro
         const dir = (0..1).anyOne()
@@ -22,8 +20,12 @@ object viento {
 
         if (dir == 0) {
             avesEnPantalla.forEach({ ave => ave.empujarDerecha() })
+            powerUps.forEach({ powerUp => powerUp.empujarDerecha() })
+            obstaculos.forEach({ obstaculo => obstaculo.empujarDerecha() })
         } else {
             avesEnPantalla.forEach({ ave => ave.empujarIzquierda() })
+            powerUps.forEach({ powerUp => powerUp.empujarIzquierda() })
+            obstaculos.forEach({ obstaculo => obstaculo.empujarIzquierda() })
         }
         game.schedule(1000, { self.ocultarAsset() })
     }
@@ -41,15 +43,11 @@ object viento {
 
     }
 
-
-
     method crearVisualDeViento(posicion, imagen) {
         const visual = new Visual(image = imagen, position = posicion)
         game.addVisual(visual)
         visuales.add(visual)
     }
-
-
 
     method ocultarAsset() {
         visuales.forEach({ v => 

@@ -15,31 +15,45 @@ class PowerUp {
          }
     }
     method efectoDeColision() {}
+
+    method empujarIzquierda() {
+        if (position.x() > 4) {
+        position = position.left(1)
+        }
+    }
+    
+    method empujarDerecha() {
+        if (position.x() < game.width() - 4) {
+        position = position.right(1)
+        }
+    }
 }
 
 class Mandarina inherits PowerUp {
-    const property sonidoFruta = game.sound("fruta.mp3") //ro
     override method image() = "mandarina.png"
     override method efectoDeColision() {
-        sonidoFruta.play() //ro
         cuidadores.aumentarVelocidad()
     }
 }
 
 class Calafate inherits PowerUp {
-    const property sonidoFruta = game.sound("fruta.mp3") //ro
     override method image() = "calafate.png"
     override method efectoDeColision() {
-        sonidoFruta.play() //ro
+        cuidadores.aumentarVelocidad()
+    }
+}
+
+class Frutilla inherits PowerUp {
+    override method image() = "frutilla.png"
+
+    override method efectoDeColision() {
         cuidadores.aumentarVelocidad()
     }
 }
 
 class Corazon inherits PowerUp {
-    const property sonidoCorazon = game.sound("corazon.mp3") //ro
     override method image() = "corazon.png"
     override method efectoDeColision() {
-        sonidoCorazon.play() //ro
         juego.recuperarVida()
     }
 }

@@ -2,7 +2,9 @@
 
 
 # Historia del Juego
-Un día cualquiera en el Ecoparque de Buenos Aires, mientras el equipo de cuidadores realizaba tareas de mantenimiento en el sector de rehabilitación, un grupo de aves aprovechó un descuido y lograron escapar volando por todo el parque. Como parte del equipo de cuidadores, tu misión es reaccionar rápido: con la red de rescate tendrás que correr a lo largo del sendero para atraparlas en el aire antes de que toquen el suelo. ¡Hay que salvarlas a todas para que puedan volver sanas y salvas a sus nidos!
+Un día cualquiera en el Ecoparque de Buenos Aires, mientras el equipo de cuidadores realizaba tareas de mantenimiento en el sector de rehabilitación, un grupo de aves aprovechó un descuido y lograron escapar volando por todo el parque. 
+
+Como parte del equipo de cuidadores, tu misión es reaccionar rápido: con la red de rescate tendrás que correr a lo largo del sendero para atraparlas en el aire antes de que toquen el suelo. ¡Hay que salvarlas a todas para que puedan volver sanas y salvas a sus nidos!
 
 
 ## Equipo de desarrollo
@@ -27,7 +29,7 @@ Un día cualquiera en el Ecoparque de Buenos Aires, mientras el equipo de cuidad
 
 ## Reglas de Juego / Instrucciones
 
-Mecánicas del Juego y Controles
+### Mecánicas del Juego y Controles
 
 Movimiento Horizontal: El jugador controla al equipo de cuidadores que sostiene la red. El movimiento es puramente de izquierda a derecha sobre el sendero recto inferior de la pantalla para garantizar que los personajes se desplacen de forma lineal.
 
@@ -57,7 +59,7 @@ Coscoroba (Coscoroba coscoroba): Rareza común. Al igual que el Flamenco Austral
 
 Cardenal común (Paroaria coronata): Dificultad alta. Comparte la mecánica del Picaflor verde, presentando un comportamiento de caída rápido y movimientos imprevistos que ponen a prueba la velocidad de reacción del jugador.
 
-Obstáculos y Power-ups:
+### Obstáculos y Power-ups:
 
 Caca de Ave (Obstáculo): Cae del cielo de forma aleatoria. Si toca la red, reduce temporalmente la velocidad de movimiento de los cuidadores por 3 segundos.
 
@@ -109,7 +111,7 @@ Attanasio Facundo: Mecánicas de aves, interfaces de usuario
 Maceiro Milagros: Obstáculos y Power-ups 
 
 * Crear las superclases PowerUp y Obstáculo junto con sus subclases.
-* Implementar el spawn, la caída y la eliminación de obstáculos y power-ups.
+* Implementar el spawn, la caída, la eliminación y efecto del viento de obstáculos y power-ups.
 * Configurar una mayor frecuencia de aparición de power-ups en el nivel 2.
 * Implementar los efectos de colisión mediante polimorfismo:
 
