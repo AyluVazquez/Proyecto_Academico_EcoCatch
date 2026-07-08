@@ -26,10 +26,10 @@ object cuidadores {
    // }//NO ES EL ORIGINAL PERO ES UNA BUENA OPCION
     
     method moverALaIzquierda() {
-        if(self.puedeMoverALaIzquierda()) {
-             game.sound("movimientoCuidador.mp3").play()
+        //if(self.puedeMoverALaIzquierda()) {
+            // game.sound("movimientoCuidador.mp3").play()
             
-        }//ro
+        //}//ro
        
             position = position.left(velocidad)
             redInvisible.moverALaIzquierda()
@@ -37,10 +37,10 @@ object cuidadores {
     
 
     method moverALaDerecha() {
-        if(self.puedeMoverALaDerecha()) {
-              game.sound("movimientoCuidador.mp3").play()
+        //if(self.puedeMoverALaDerecha()) {
+        //      game.sound("movimientoCuidador.mp3").play()
             
-        } //ro
+        //} //ro
         
             position = position.right(velocidad)
             redInvisible.moverALaDerecha()

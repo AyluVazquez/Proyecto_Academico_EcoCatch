@@ -23,12 +23,12 @@ class BotonMenu {
     const property accion 
     const property imagenNormal
     const property imagenSeleccionada
-    const property sonidoClick = game.sound("seleccionBoton.mp3")//ro
+    //const property sonidoClick = game.sound("seleccionBoton.mp3")//ro
 
     method ejecutarAccion() {
-        if (not sonidoClick.played()) { //ro
-            sonidoClick.play()
-        }
+        //if (not sonidoClick.played()) { //ro
+        //    sonidoClick.play()
+       // }
         //sonidoClick.play() //ro
         accion.apply() 
     }
@@ -45,31 +45,31 @@ class BotonMenu {
 object menuPrincipal {
     const property fondo = new Visual(image = "fondoMenuPrincipal.png")
     const property huellaCursor = new Visual(image = "huella.png", position = game.at(10, 4))
-    const property musica = game.sound("menu.mp3")//ro
+    //const property musica = game.sound("menu.mp3")//ro
    
     var indiceActual = 0 
-    var musicaIniciada = false //ro
+    //var musicaIniciada = false //ro
 
-    method reproducirSonidoMover() {
+    //method reproducirSonidoMover() {
    
-    game.sound("cambioBoton.mp3").play()
-}
+    //game.sound("cambioBoton.mp3").play()
+//}
 
-    method detenerMusica() { //ro
-        musica.stop()
-        musicaIniciada = false
-    }
+    //method detenerMusica() { //ro
+    //    musica.stop()
+    //    musicaIniciada = false
+    //}
 
     method botonesDelMenu() {
         return configuracionMenu.botones()
     } 
 
     method cargar() {
-        if (not musicaIniciada) { //ro
-            musica.shouldLoop(true)
-            musica.play() 
-            musicaIniciada = true
-        }
+        //if (not musicaIniciada) { //ro
+        //    musica.shouldLoop(true)
+        //    musica.play() 
+        //    musicaIniciada = true
+        //}
        
         indiceActual = 0
         fondo.addVisual()
@@ -98,7 +98,7 @@ object menuPrincipal {
 
     method bajar() {
         if (indiceActual < self.botonesDelMenu().size() - 1) {
-            self.reproducirSonidoMover() //ro
+            //self.reproducirSonidoMover() //ro
             self.botonesDelMenu().get(indiceActual).deseleccionar()
             indiceActual = indiceActual + 1
             self.actualizarCursor()
@@ -108,7 +108,7 @@ object menuPrincipal {
 
     method subir() {
         if (indiceActual > 0) {
-            self.reproducirSonidoMover() //ro 
+            //self.reproducirSonidoMover() //ro 
             self.botonesDelMenu().get(indiceActual).deseleccionar()
             indiceActual = indiceActual - 1
             self.actualizarCursor()
@@ -135,7 +135,7 @@ object menuComoJugar {
     }
 
     method volver() {
-        menuPrincipal.detenerMusica() //ro
+        //menuPrincipal.detenerMusica() //ro
         game.clear()
         menuPrincipal.cargar()
     }
