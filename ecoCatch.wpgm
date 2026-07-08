@@ -19,11 +19,11 @@ program ecoCatchGame {
     menuPrincipal.cargar()
 
     // Celda blanca lo agrego de ayuda visual para desarrollo
-    game.addVisual(celdaBlanca)
-    keyboard.w().onPressDo({ celdaBlanca.moverArriba() })
-    keyboard.s().onPressDo({ celdaBlanca.moverAbajo() })
-    keyboard.a().onPressDo({ celdaBlanca.moverIzquierda() })
-    keyboard.d().onPressDo({ celdaBlanca.moverDerecha() })
+    //game.addVisual(celdaBlanca)
+    //keyboard.w().onPressDo({ celdaBlanca.moverArriba() })
+    //keyboard.s().onPressDo({ celdaBlanca.moverAbajo() })
+    //keyboard.a().onPressDo({ celdaBlanca.moverIzquierda() })
+    //keyboard.d().onPressDo({ celdaBlanca.moverDerecha() })
     
     game.start()
 }
