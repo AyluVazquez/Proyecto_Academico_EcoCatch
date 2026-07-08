@@ -12,9 +12,12 @@ object juego {
     const avesEnPantalla = [] 
     const powerUps = []
     const obstaculos = []
-    //const property ambiente = game.sound("sonidoDeFondoNiveles.mp3") //ro
-    //const property sonidoDerrota = game.sound("derrota.mp3") //ro
-    //const property sonidoVictoria = game.sound("victoria.mp3") //ro
+    const property ambiente = game.sound("sonidoDeFondoNiveles.mp3") //ro
+    const property sonidoDerrota = game.sound("derrota.mp3") //ro
+    const property sonidoVictoria = game.sound("victoria.mp3") //ro
+    const property sonidoSplat = game.sound("caca.mp3") //ro
+    const property sonidoFruta = game.sound("frutas.mp3") //ro
+    const property sonidoCorazon = game.sound("corazon.mp3")//ro
     var avesAtrapadas = 0
     var avesCaidasAlSuelo = 0
     var nivelActual = 1
@@ -38,6 +41,20 @@ object juego {
         self.prepararEIniciarNivel()
     }
 
+    method hacerRuidoCaca() {
+        sonidoSplat.play()
+    } //ro
+
+   
+    method hacerRuidoAveMuerta() {
+        game.sound("sonidoMuerte.mp3").play() 
+    }//ro
+    
+
+    method sonarFruta() = sonidoFruta.play() //ro
+    method sonarCorazon() = sonidoCorazon.play() //ro
+
+
     method prepararEIniciarNivel() {
         self.detenerTicks()
         avesEnPantalla.clear()
@@ -55,8 +72,8 @@ object juego {
     method cargarNivel() {
         const fondo = new Visual(image = self.configNivel().fondo(), position = game.at(0,0))
         fondo.addVisual()
-        //ambiente.shouldLoop(true) //ro 
-        //ambiente.play() //ro
+        ambiente.shouldLoop(true) //ro 
+        ambiente.play() //ro
         
         game.addVisual(cuidadores)
         game.addVisual(marcadorAves)
@@ -212,9 +229,12 @@ object juego {
 
     method ganarNivel() {
         self.detenerTicks()
-        //ambiente.stop() //ro
-        //sonidoVictoria.play() //ro
+        if (ambiente.played()) {
+            ambiente.stop() 
+        } //ro
+       
         game.clear()
+        sonidoVictoria.play() //ro
         if (nivelActual == 1) {
             menuFinNivel1.cargar()
         } else {
@@ -234,10 +254,12 @@ object juego {
 
     method gameOver() {
         self.detenerTicks()
-        //ambiente.stop() //ro
-        //sonidoDerrota.play() //ro
-        game.clear()
+        if (ambiente.played()) {
+            ambiente.stop()
+        } //ro
         
+        game.clear()
+        sonidoDerrota.play() //ro
         if (nivelActual == 1) {
             menuReintentarNivel1.cargar()
         } else {
@@ -259,7 +281,10 @@ object juego {
 
     method volverAlMenu() {
         self.detenerTicks()
-        //ambiente.stop() //ro
+         if (ambiente.played()) {
+            ambiente.stop() 
+        } //ro
+    
         game.clear() 
         menuPrincipal.cargar() 
     }

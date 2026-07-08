@@ -32,6 +32,7 @@ class PowerUp {
 class Mandarina inherits PowerUp {
     override method image() = "mandarina.png"
     override method efectoDeColision() {
+        juego.sonarFruta() //ro
         cuidadores.aumentarVelocidad()
     }
 }
@@ -39,6 +40,7 @@ class Mandarina inherits PowerUp {
 class Calafate inherits PowerUp {
     override method image() = "calafate.png"
     override method efectoDeColision() {
+        juego.sonarFruta() //ro
         cuidadores.aumentarVelocidad()
     }
 }
@@ -54,6 +56,7 @@ class Frutilla inherits PowerUp {
 class Corazon inherits PowerUp {
     override method image() = "corazon.png"
     override method efectoDeColision() {
+        juego.sonarCorazon() //ro
         juego.recuperarVida()
     }
 }

@@ -1,5 +1,73 @@
+
+
 import ecoCatch.*
 import cuidadores.*
 import aves.*
+import juego.*
+import obstaculos.*
+import viento.*
+import powerUps.*
 
+
+describe "Tests de funcionamiento del juego EcoCatch" {
+
+    test "Al inicio del juego las vidas deben ser 5" {
+        assert.equals(5, juego.vidas())
+    }
+
+    test "Recuperar vida no supera el máximo de 5" {
+        juego.registrarAveCaida() // Baja a 4
+        assert.equals(4, juego.vidas())
+        juego.recuperarVida()     // Sube a 5
+        assert.equals(5, juego.vidas())
+        juego.recuperarVida()     // Intenta subir a 6
+        assert.equals(5, juego.vidas()) // Debe quedar en 5
+    }
+
+    test "El cuidador se mueve correctamente dentro de los límites" {
+        cuidadores.position(game.at(12, 0))
+        cuidadores.moverALaIzquierda()
+        assert.equals(10, cuidadores.position().x()) // 12 - 2 (velocidad) = 10
+        
+        cuidadores.position(game.at(1, 0))
+        cuidadores.moverALaIzquierda()
+        assert.equals(1, cuidadores.position().x()) // No debería poder pasar de 0
+    }
+
+    test "Las aves registran correctamente la captura" {
+        
+        assert.equals(0, juego.avesAtrapadas())
+        juego.registrarAveAtrapada()
+        assert.equals(1, juego.avesAtrapadas())
+    }
+
+    test "Cuidadores: La velocidad cambia con PowerUps" {
+        cuidadores.aumentarVelocidad()
+        assert.equals(3, cuidadores.velocidad())
+    }
+
+    
+
+    test "Viento: El viento mueve las aves" {
+        const ave1 = new Condor(position = game.at(10, 10))
+         const aves = [ave1]
+    
+         aves.forEach({ a => a.empujarDerecha() })
+    
+    
+         assert.equals(11, ave1.position().x())
+    }
+
+    test "Vidas: El juego termina al llegar a 0 vidas" {
+        
+        5.times { i => juego.registrarAveCaida() }
+        assert.equals(0, juego.vidas())
+    }
+
+    test "Colisiones: La red detecta el rango de captura" {
+        const condor = new Condor(position = game.at(15, 0))
+        
+        assert.that(condor.estaEnRangoDe(redInvisible))
+    }
+}
 

@@ -3,6 +3,7 @@ import wollok.game.*
 object cuidadores {
     var property position = game.at(12, 0)
     var velocidad = 2
+    
 
     method velocidad() = velocidad
 
@@ -13,24 +14,38 @@ object cuidadores {
     method puedeMoverALaIzquierda() {
         return position.x() > 0
     }
-
+ //method puedeMoverALaIzquierda() {
+        //return position.x() >= velocidad
+    //}// NO ES EL ORIGINAL PERO ES UNA BUENA OPCION
+    
     method puedeMoverALaDerecha() {
         return position.x() < 22
     }
-
+//method puedeMoverALaDerecha() {
+        //return position.x() <= (22 - velocidad)
+   // }//NO ES EL ORIGINAL PERO ES UNA BUENA OPCION
+    
     method moverALaIzquierda() {
         if(self.puedeMoverALaIzquierda()) {
+             game.sound("movimientoCuidador.mp3").play()
+            
+        }//ro
+       
             position = position.left(velocidad)
             redInvisible.moverALaIzquierda()
         }
-    }
+    
 
     method moverALaDerecha() {
         if(self.puedeMoverALaDerecha()) {
+              game.sound("movimientoCuidador.mp3").play()
+            
+        } //ro
+        
             position = position.right(velocidad)
             redInvisible.moverALaDerecha()
         }
-    }
+    
 
     method aumentarVelocidad() {
         velocidad = 3
