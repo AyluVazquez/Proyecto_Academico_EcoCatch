@@ -1,5 +1,5 @@
 object nivel2 {
-    method metaAves() = 15
+    method metaAves() = 8
     method maxCaidas() = 5
     method tickCaida() = 300
     method tickSpawn() = 1000
