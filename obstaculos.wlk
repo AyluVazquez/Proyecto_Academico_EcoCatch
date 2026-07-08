@@ -1,7 +1,6 @@
 import wollok.game.*
 import cuidadores.*
 import juego.*
-import interfaces.*
 
 class Obstaculo {
     var property position
