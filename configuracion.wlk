@@ -11,6 +11,7 @@ object configuracionMenu {
         imagenNormal = "jugar.png",
         imagenSeleccionada = "jugarSeleccionado.png", 
         accion = { 
+            menuPrincipal.detenerMusica() //ro
             menuPrincipal.limpiar()
             juego.iniciar() 
         }

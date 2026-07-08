@@ -4,6 +4,7 @@ import juego.*
 
 class Obstaculo {
     var property position
+    const property sonidoCaca = game.sound("caca.mp3") //ro
     method image()
     method caer() {
         position = position.down()
@@ -11,6 +12,7 @@ class Obstaculo {
     }
     method verificarSiTocoSuelo() {
         if (position.y() <= 0) {
+        sonidoCaca.play() //ro   
         juego.removerCaca(self)
         }
     }
