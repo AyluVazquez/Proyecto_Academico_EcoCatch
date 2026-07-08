@@ -135,11 +135,12 @@ object juego {
   }
 
     method registrarAveCaida() {
-        avesCaidasAlSuelo += 1
-        if (avesCaidasAlSuelo >= self.maxCaidas()) {
-            self.gameOver()
-        }
-    }
+      vidas -= 1
+      marcadorVidas.actualizar()
+      if (vidas <= 0) {
+          self.gameOver()
+      }
+  }
 
   
 
@@ -194,10 +195,11 @@ object juego {
     }
 
     method recuperarVida() {
-        if (vidas < 5) {
-            vidas += 1
-        }
-    }
+      if (vidas < 5) {
+          vidas += 1
+          marcadorVidas.actualizar() 
+      }
+  }
 
     method ganarNivel() {
         self.detenerTicks()

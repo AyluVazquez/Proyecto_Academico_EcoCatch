@@ -133,3 +133,12 @@ object marcadorAves {
         }
     }
 }
+
+object marcadorVidas {
+    var property position = game.at(26, 12) 
+    var property image = "contadorVidas5.png" 
+
+    method actualizar() {
+        image = "contadorVidas" + juego.vidas().toString() + ".png"
+    }
+}
