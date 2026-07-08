@@ -6,7 +6,7 @@ class PowerUp {
     var property position
     method image()
     method caer() {
-        position = position.down()
+        position = position.down(1)
         self.verificarSiTocoSuelo()
     }
     method verificarSiTocoSuelo() {

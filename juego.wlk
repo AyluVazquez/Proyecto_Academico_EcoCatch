@@ -12,9 +12,9 @@ object juego {
     const avesEnPantalla = [] 
     const powerUps = []
     const obstaculos = []
-    const property ambiente = game.sound("sonidoDeFondoNiveles.mp3") //ro
-    const property sonidoDerrota = game.sound("derrota.mp3") //ro
-    const property sonidoVictoria = game.sound("victoria.mp3") //ro
+    //const property ambiente = game.sound("sonidoDeFondoNiveles.mp3") //ro
+    //const property sonidoDerrota = game.sound("derrota.mp3") //ro
+    //const property sonidoVictoria = game.sound("victoria.mp3") //ro
     var avesAtrapadas = 0
     var avesCaidasAlSuelo = 0
     var nivelActual = 1
@@ -48,15 +48,19 @@ object juego {
         vidas = 5
 
         self.cargarNivel()
+        marcadorAves.actualizar()
+        marcadorVidas.actualizar()
     }
 
     method cargarNivel() {
         const fondo = new Visual(image = self.configNivel().fondo(), position = game.at(0,0))
         fondo.addVisual()
-        ambiente.shouldLoop(true) //ro 
-        ambiente.play() //ro
+        //ambiente.shouldLoop(true) //ro 
+        //ambiente.play() //ro
         
         game.addVisual(cuidadores)
+        game.addVisual(marcadorAves)
+        game.addVisual(marcadorVidas)
 
         // Controles del cuidador
         keyboard.left().onPressDo({ cuidadores.moverALaIzquierda() })
@@ -208,8 +212,8 @@ object juego {
 
     method ganarNivel() {
         self.detenerTicks()
-        ambiente.stop() //ro
-        sonidoVictoria.play() //ro
+        //ambiente.stop() //ro
+        //sonidoVictoria.play() //ro
         game.clear()
         if (nivelActual == 1) {
             menuFinNivel1.cargar()
@@ -230,8 +234,8 @@ object juego {
 
     method gameOver() {
         self.detenerTicks()
-        ambiente.stop() //ro
-        sonidoDerrota.play() //ro
+        //ambiente.stop() //ro
+        //sonidoDerrota.play() //ro
         game.clear()
         
         if (nivelActual == 1) {
@@ -255,7 +259,7 @@ object juego {
 
     method volverAlMenu() {
         self.detenerTicks()
-        ambiente.stop() //ro
+        //ambiente.stop() //ro
         game.clear() 
         menuPrincipal.cargar() 
     }

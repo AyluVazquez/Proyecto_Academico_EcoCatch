@@ -5,11 +5,11 @@ import interfaces.*
 object viento {
 
     var visuales = []
-    const property sonidoViento = game.sound("viento.mp3") //ro
+    //const property sonidoViento = game.sound("viento.mp3") //ro
 
     method activar(avesEnPantalla, powerUps, obstaculos) {
-        sonidoViento.shouldLoop(true) //ro
-        sonidoViento.play() //ro
+        //sonidoViento.shouldLoop(true) //ro
+        //sonidoViento.play() //ro
         const dir = (0..1).anyOne()
         const pos1 = self.calcularPosicionSegura(dir, avesEnPantalla)
         const pos2 = self.calcularPosicionSegura(dir, avesEnPantalla)
@@ -56,7 +56,7 @@ object viento {
             } 
         })
         visuales = []
-        sonidoViento.stop() //ro
+        //sonidoViento.stop() //ro
     }
     
 }

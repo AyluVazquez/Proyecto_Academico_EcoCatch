@@ -6,7 +6,7 @@ import interfaces.*
 class Ave {
     var property position
     var property estado = "OjoAbierto" 
-    const property sonidoGolpe = game.sound("sonidoAveMuerta.mp3") //ro
+    //const property sonidoGolpe = game.sound("sonidoAveMuerta.mp3") //ro
     
     method peso()
     method rareza() 
@@ -37,7 +37,7 @@ class Ave {
     }
 
     method morirEnSuelo() {
-        sonidoGolpe.play() //ro
+        //sonidoGolpe.play() //ro
         self.estado("Muerto") 
         juego.removerAve(self) 
         juego.registrarAveCaida()
