@@ -77,7 +77,9 @@ Vazquez Aylén: Movimientos, interfaces y arte del juego.
 
              • Pantallas del juego
 
-             • Implementar Aves del segundo nivel.
+             • Contador de aves
+
+* Implementar Aves faltantes para el segundo nivel.
 
 * Diseñar y organizar los assets del juego:
 
@@ -97,7 +99,11 @@ Attanasio Facundo: Mecánicas de aves, interfaces de usuario
 
              • Dificultad
 
-* Aporte de interfaces de usuario
+* Aporte de interfaces de usuario:
+
+            • Implementar el contador de vidas
+
+            • Implementar los menús faltantes de morir, ganar
 
 
 Maceiro Milagros: Obstáculos y Power-ups 
@@ -117,11 +123,7 @@ Maceiro Milagros: Obstáculos y Power-ups
 Suarez Rocío: Sonido del juego.
 
 * Agregar sonidos del juego
-* ⁠Implementar las interfaces del gameplay:
 
-            • Vidas (Corazones)
-
-            • Contador de aves
 
 
 Bistuer Nicolas: Nivel 2 y viento en el juego.
@@ -134,5 +136,5 @@ Bistuer Nicolas: Nivel 2 y viento en el juego.
 ## Otros
 
 - Objetos I - Comisión 5
-- Versión de wollok
+- Versión de wollok: 1.0.3
 - Una vez terminado, no tenemos problemas en que el repositorio sea público.

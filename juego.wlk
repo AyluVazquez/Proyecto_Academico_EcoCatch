@@ -58,10 +58,6 @@ object juego {
         
         game.addVisual(cuidadores)
 
-        // Marcadores dinámicos
-        //game.addVisual(marcadorVidas)
-        //game.addVisual(marcadorAves)
-
         // Controles del cuidador
         keyboard.left().onPressDo({ cuidadores.moverALaIzquierda() })
         keyboard.right().onPressDo({ cuidadores.moverALaDerecha() })
@@ -131,11 +127,12 @@ object juego {
     }
 
     method registrarAveAtrapada() {
-        avesAtrapadas += 1
-        if (avesAtrapadas >= self.metaAves()) {
-            self.ganarNivel()
-        }
-    }
+      avesAtrapadas += 1
+      marcadorAves.actualizar()
+      if (avesAtrapadas >= self.metaAves()) {
+          self.ganarNivel()
+      }
+  }
 
     method registrarAveCaida() {
         avesCaidasAlSuelo += 1
@@ -143,6 +140,8 @@ object juego {
             self.gameOver()
         }
     }
+
+  
 
     method aparecerPowerUp() {
     const x = (4 .. game.width() - 4).anyOne()

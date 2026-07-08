@@ -120,14 +120,16 @@ class Cardenal inherits Ave {
 }
 
 
+object marcadorAves {
+    var property position = game.at(22, 12) 
+    var property image = "contadorAves0.png"
 
-//A los contadores los agregué para testear:
-object contadorVidas {
-    var property position = game.at(26, 12)
-    method image() = "contadorVidas.png"
-}
-
-object contadorAves {
-    var property position = game.at(22, 12)
-    method image() = "contadorAves.png"
+    method actualizar() {
+        const numero = juego.avesAtrapadas().toString()
+        if (juego.nivelActual() == 1) {
+            image = "contadorAves" + numero + ".png"
+        } else {
+            image = "contadorAvesNivel2_" + numero + ".png"
+        }
+    }
 }
