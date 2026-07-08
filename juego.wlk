@@ -132,10 +132,8 @@ object juego {
 
     method configurarColisiones() {
         game.onTick(50, "chequeoAtrapadas", {
-            avesEnPantalla.forEach({ ave => self.intentarAtrapar(ave) })
-            powerUps.asList().forEach({ p => self.intentarAtraparPowerUp(p) })
-            obstaculos.asList().forEach({ o => self.intentarAtraparObstaculo(o) })
-        })
+        avesEnPantalla.forEach({ ave => self.intentarAtrapar(ave) })
+       })
     }
 
     method intentarAtrapar(ave) {
@@ -162,52 +160,35 @@ object juego {
           self.gameOver()
       }
   }
-
   
-
+  
     method aparecerPowerUp() {
         const x = (4 .. game.width() - 4).anyOne()
         const posicionInicial = game.at(x, game.height() - 1)
-        const tipo = (1..4).anyOne()
+        var max = 3
         
+        if (nivelActual == 2) {max = 4}
+        const tipo = (1..max).anyOne()
         const nuevoPowerUp = if (tipo == 1) new Mandarina(position = posicionInicial)
-                    else if (tipo == 2) new Calafate(position = posicionInicial)
-                    else if (tipo == 3) new Frutilla(position = posicionInicial)
-                    else new Corazon(position = posicionInicial)
-                    
-        powerUps.add(nuevoPowerUp)
-        game.addVisual(nuevoPowerUp)
+                else if (tipo == 2) new Calafate(position = posicionInicial)
+                else if (tipo == 3) new Corazon(position = posicionInicial)
+                else new Frutilla(position = posicionInicial)
+                powerUps.add(nuevoPowerUp)
+                game.addVisual(nuevoPowerUp)
     }
 
     method aparecerObstaculo() {
         const x = (4 .. game.width() - 4).anyOne()
         const posicionInicial = game.at(x, game.height() - 1)
-        const tipo = (1..3).anyOne()
-        
-        const nuevoObstaculo = if (tipo == 1) new Caca1(position = posicionInicial)
-                    else if (tipo == 2) new Caca2(position = posicionInicial)
-                    else new Caca3(position = posicionInicial)
-        
-        obstaculos.add(nuevoObstaculo)
-        game.addVisual(nuevoObstaculo)
-    }
+        var max = 2
 
-    method intentarAtraparPowerUp(powerUp) {
-        if (powerUp.position().y() <= 0 && powerUp.position().x() >= redInvisible.position().x() &&
-            powerUp.position().x() <= redInvisible.position().x() + 3) {
-                powerUp.efectoDeColision()
-                game.removeVisual(powerUp)
-                powerUps.remove(powerUp)
-        }
-     }
-     
-    method intentarAtraparObstaculo(obstaculo) {
-        if (obstaculo.position().y() <= 0 && obstaculo.position().x() >= redInvisible.position().x() &&
-           obstaculo.position().x() <= redInvisible.position().x() + 3) {
-                obstaculo.efectoDeColision()
-                game.removeVisual(obstaculo)
-                obstaculos.remove(obstaculo)
-        }
+        if (nivelActual == 2) {max = 3}
+        const tipo = (1..max).anyOne()
+        const nuevoObstaculo = if (tipo == 1) new Caca1(position = posicionInicial)
+                else if (tipo == 2) new Caca2(position = posicionInicial)
+                else new Caca3(position = posicionInicial)
+                obstaculos.add(nuevoObstaculo)
+                game.addVisual(nuevoObstaculo)
     }
 
     method removerPowerUp(powerUp) {

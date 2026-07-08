@@ -1,6 +1,7 @@
 import wollok.game.*
 import cuidadores.*
 import juego.*
+import interfaces.*
 
 class Obstaculo {
     var property position
@@ -11,6 +12,9 @@ class Obstaculo {
     }
     method verificarSiTocoSuelo() {
         if (position.y() <= 0) {
+        if ((position.x() - redInvisible.position().x()).abs() <= 2) {
+            self.efectoDeColision()
+        }
         juego.removerObstaculo(self)
         }
     }

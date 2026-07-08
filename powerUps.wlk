@@ -1,6 +1,7 @@
 import wollok.game.*
 import cuidadores.*
 import juego.*
+import interfaces.*
 
 class PowerUp {
     var property position
@@ -11,8 +12,11 @@ class PowerUp {
     }
     method verificarSiTocoSuelo() {
         if (position.y() <= 0) {
+        if ((position.x() - redInvisible.position().x()).abs() <= 2) {
+            self.efectoDeColision()
+        }
         juego.removerPowerUp(self)
-         }
+        }
     }
     method efectoDeColision() {}
 
