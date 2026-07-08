@@ -3,7 +3,6 @@
 
 # Historia del Juego
 Un día cualquiera en el Ecoparque de Buenos Aires, mientras el equipo de cuidadores realizaba tareas de mantenimiento en el sector de rehabilitación, un grupo de aves aprovechó un descuido y lograron escapar volando por todo el parque. 
-
 Como parte del equipo de cuidadores, tu misión es reaccionar rápido: con la red de rescate tendrás que correr a lo largo del sendero para atraparlas en el aire antes de que toquen el suelo. ¡Hay que salvarlas a todas para que puedan volver sanas y salvas a sus nidos!
 
 
