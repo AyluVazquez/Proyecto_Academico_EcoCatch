@@ -27,7 +27,7 @@ class Ave {
     method estaEnElSuelo() = position.y() <= self.alturaSuelo()
 
     method estaEnRangoDe(red) {
-        return (position.x() - red.position().x()).abs() <= 2
+        return (position.x() - red.position().x()).abs() <= 4    
     }
 
     method serAtrapada() {

@@ -63,6 +63,8 @@ object juego {
         avesAtrapadas = 0
         avesCaidasAlSuelo = 0
         vidas = 5
+        
+        self.configNivel().estaActivo(true)
 
         self.cargarNivel()
         marcadorAves.actualizar()
@@ -146,20 +148,24 @@ object juego {
     }
 
     method registrarAveAtrapada() {
-      avesAtrapadas += 1
-      marcadorAves.actualizar()
-      if (avesAtrapadas >= self.metaAves()) {
-          self.ganarNivel()
-      }
-  }
+        if (self.configNivel().estaActivo()) {
+            avesAtrapadas += 1
+            marcadorAves.actualizar()
+            if (avesAtrapadas >= self.metaAves()) {
+                self.ganarNivel()
+            }
+        }
+    }
 
     method registrarAveCaida() {
-      vidas -= 1
-      marcadorVidas.actualizar()
-      if (vidas <= 0) {
-          self.gameOver()
-      }
-  }
+        if (self.configNivel().estaActivo()) {
+            vidas -= 1
+            marcadorVidas.actualizar()
+            if (vidas <= 0) {
+                self.gameOver()
+            }
+        }
+    }
   
   
     method aparecerPowerUp() {
@@ -209,6 +215,7 @@ object juego {
   }
 
     method ganarNivel() {
+        self.configNivel().estaActivo(false)
         self.detenerTicks()
         //if (ambiente.played()) {
         //    ambiente.stop() 
@@ -234,6 +241,7 @@ object juego {
     }
 
     method gameOver() {
+        self.configNivel().estaActivo(false)
         self.detenerTicks()
         //if (ambiente.played()) {
         //    ambiente.stop()

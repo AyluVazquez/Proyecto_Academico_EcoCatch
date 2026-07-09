@@ -1,4 +1,5 @@
 object nivel1 {
+    var property estaActivo = true
     method metaAves() = 10
     method maxCaidas() = 5
     method tickCaida() = 350
