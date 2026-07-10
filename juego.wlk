@@ -280,9 +280,9 @@ object juego {
 }
 
 object fondoNivel1 {
-    const property visual = new Visual(image = "fondoEcoparque.png", position = game.at(0,0))
+    const property visual = new Visual(image = "fondoEcoparque1.png", position = game.at(0,0))
 }
 
 object fondoNivel2 {
-    const property visual = new Visual(image = "fondoNivel2.png", position = game.at(0,0))
+    const property visual = new Visual(image = "fondoNivel2.0.png", position = game.at(0,0))
 }
