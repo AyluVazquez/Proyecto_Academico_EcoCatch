@@ -11,27 +11,29 @@ object cuidadores {
         return "cuidadores.png"
     } 
 
-    method puedeMoverALaIzquierda() {
-        return position.x() > 0
+    method puedeMoverALaIzquierda(salto) {
+        return (position.x() - salto) >= 0
     }
 
-    method puedeMoverALaDerecha() {
-        return position.x() < 22
+    method puedeMoverALaDerecha(salto) {
+        return (position.x() + salto) <= 22 
     }
 
-    
     method moverALaIzquierda() {
-        if(self.puedeMoverALaIzquierda()) 
-            // game.sound("movimientoCuidador.mp3").play()
+        if(self.puedeMoverALaIzquierda(velocidad)) { 
             position = position.left(velocidad)
+        } else {
+            position = game.at(0, position.y())
         }
-    
+    }
 
     method moverALaDerecha() {
-        if(self.puedeMoverALaDerecha()) 
-        //      game.sound("movimientoCuidador.mp3").play()
+        if(self.puedeMoverALaDerecha(velocidad)) { 
             position = position.right(velocidad)
+        } else {
+            position = game.at(22, position.y())
         }
+    }
     
 
     method aumentarVelocidad() {

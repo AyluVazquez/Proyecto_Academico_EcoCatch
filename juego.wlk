@@ -92,8 +92,10 @@ object juego {
         game.onTick(700, "pestañeo", { avesEnPantalla.forEach({ a => a.pestañear() }) })
         game.onTick(self.tickPowerUps(), "spawnPowerUps", { self.aparecerPowerUp() })        
         game.onTick(3500, "spawnObstaculos", { self.aparecerObstaculo() })
-        game.onTick(250, "caidaPowerUps", { powerUps.forEach({ p => p.caer() }) })
-        game.onTick(250, "caidaObstaculos", {obstaculos.forEach({ c => c.caer() }) })
+        game.onTick(400, "gravedadElementos", {
+            powerUps.forEach({ p => p.caer() })
+            obstaculos.forEach({ c => c.caer() })
+        })
 
         if (self.hayViento()) {
             game.onTick(5000, "viento", { viento.activar(avesEnPantalla, powerUps, obstaculos) })
@@ -197,16 +199,19 @@ object juego {
                 game.addVisual(nuevoObstaculo)
     }
 
-    method removerPowerUp(powerUp) {
+   method removerPowerUp(powerUp) {
         powerUps.remove(powerUp)
-        game.removeVisual(powerUp)
+        if (game.hasVisual(powerUp)) {
+            game.removeVisual(powerUp)
+        }
     }  
 
     method removerObstaculo(obstaculo) {
         obstaculos.remove(obstaculo)
-        game.removeVisual(obstaculo)
+        if (game.hasVisual(obstaculo)) {
+            game.removeVisual(obstaculo)
+        }
     }
-
     method recuperarVida() {
       if (vidas < 5) {
           vidas += 1
@@ -264,8 +269,7 @@ object juego {
         game.removeTickEvent("viento") 
         game.removeTickEvent("spawnPowerUps")
         game.removeTickEvent("spawnObstaculos")
-        game.removeTickEvent("caidaPowerUps")
-        game.removeTickEvent("caidaObstaculos")
+        game.removeTickEvent("gravedadElementos")
     }
 
     method volverAlMenu() {

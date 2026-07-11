@@ -11,7 +11,7 @@ class Obstaculo {
     }
     method verificarSiTocoSuelo() {
         if (position.y() <= 0) {
-        if ((position.x() - redInvisible.position().x()).abs() <= 2) {
+        if ((position.x() - redInvisible.position().x()).abs() <= 4) {
             self.efectoDeColision()
         }
         juego.removerObstaculo(self)
