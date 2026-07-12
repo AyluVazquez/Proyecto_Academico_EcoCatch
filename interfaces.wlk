@@ -1,6 +1,7 @@
 import wollok.game.*
 import juego.*
 import configuracion.*
+import sonido.*//ro
 
 class Visual {
     var property position = game.at(0,0)
@@ -23,13 +24,10 @@ class BotonMenu {
     const property accion 
     const property imagenNormal
     const property imagenSeleccionada
-    //const property sonidoClick = game.sound("seleccionBoton.mp3")//ro
+    
 
     method ejecutarAccion() {
-        //if (not sonidoClick.played()) { //ro
-        //    sonidoClick.play()
-       // }
-        //sonidoClick.play() //ro
+        
         accion.apply() 
     }
 
@@ -45,31 +43,15 @@ class BotonMenu {
 object menuPrincipal {
     const property fondo = new Visual(image = "fondoMenuPrincipal.png")
     const property huellaCursor = new Visual(image = "huella.png", position = game.at(10, 4))
-    //const property musica = game.sound("menu.mp3")//ro
-   
+    
     var indiceActual = 0 
-    //var musicaIniciada = false //ro
-
-    //method reproducirSonidoMover() {
-   
-    //game.sound("cambioBoton.mp3").play()
-//}
-
-    //method detenerMusica() { //ro
-    //    musica.stop()
-    //    musicaIniciada = false
-    //}
-
+    
     method botonesDelMenu() {
         return configuracionMenu.botones()
     } 
 
     method cargar() {
-        //if (not musicaIniciada) { //ro
-        //    musica.shouldLoop(true)
-        //    musica.play() 
-        //    musicaIniciada = true
-        //}
+       
        
         indiceActual = 0
         fondo.addVisual()
@@ -87,6 +69,7 @@ object menuPrincipal {
         keyboard.down().onPressDo({ self.bajar() })
         keyboard.up().onPressDo({ self.subir() })
         keyboard.enter().onPressDo({ self.seleccionar() })
+        controlAudio.configurarControles()//ro
     }
 
     method limpiar() {
@@ -98,7 +81,7 @@ object menuPrincipal {
 
     method bajar() {
         if (indiceActual < self.botonesDelMenu().size() - 1) {
-            //self.reproducirSonidoMover() //ro
+            controlAudio.cambio() //ro
             self.botonesDelMenu().get(indiceActual).deseleccionar()
             indiceActual = indiceActual + 1
             self.actualizarCursor()
@@ -108,7 +91,7 @@ object menuPrincipal {
 
     method subir() {
         if (indiceActual > 0) {
-            //self.reproducirSonidoMover() //ro 
+            controlAudio.cambio()//ro
             self.botonesDelMenu().get(indiceActual).deseleccionar()
             indiceActual = indiceActual - 1
             self.actualizarCursor()
@@ -122,6 +105,7 @@ object menuPrincipal {
     }
 
     method seleccionar() {
+        controlAudio.seleccion() //ro
         self.botonesDelMenu().get(indiceActual).ejecutarAccion()
     }
 }
@@ -132,10 +116,11 @@ object menuComoJugar {
     method cargar() {
         visual.addVisual()
         keyboard.c().onPressDo({ self.volver() })
+        controlAudio.configurarControles()//ro
     }
 
     method volver() {
-        //menuPrincipal.detenerMusica() //ro
+        controlAudio.seleccion()//ro
         game.clear()
         menuPrincipal.cargar()
     }
@@ -147,9 +132,11 @@ object menuCreditos {
     method cargar() {
         visual.addVisual()
         keyboard.x().onPressDo({ self.volver() })
+        controlAudio.configurarControles()//ro
     }
 
     method volver() {
+        controlAudio.seleccion() //ro
         game.clear()
         menuPrincipal.cargar()
     }
@@ -161,9 +148,12 @@ object menuFinNivel1 {
 
     method cargar() {
         visual.addVisual()
-        keyboard.num2().onPressDo({ 
+        controlAudio.victoria()//ro
+        keyboard.num2().onPressDo({
+            controlAudio.seleccion() //ro 
             game.clear()
-            pantallaTransicionNivel2.cargar() 
+            pantallaTransicionNivel2.cargar()
+            controlAudio.configurarControles()//ro 
         })
     }
 }
@@ -184,8 +174,10 @@ class MenuReintentarBase {
     method cargar() {
         visual.addVisual()
         keyboard.r().onPressDo({ 
+            controlAudio.seleccion() //ro
             game.clear()
-            juego.recomenzarNivelActual() 
+            juego.recomenzarNivelActual()
+            controlAudio.configurarControles()//ro 
         })
     }
 }
@@ -198,9 +190,12 @@ object menuGanar {
 
     method cargar() {
         visual.addVisual()
+        controlAudio.victoria()//ro
         keyboard.v().onPressDo({
+            controlAudio.seleccion()//ro
             game.clear()
             menuPrincipal.cargar()
+            controlAudio.configurarControles()//ro
         })
     }
 }

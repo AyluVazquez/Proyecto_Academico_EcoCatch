@@ -9,6 +9,7 @@ import configuracion.*
 import nivel1.*
 import nivel2.*
 import viento.*
+import sonido.*//ro
 
 program ecoCatchGame {
     game.title("ecoCatch")
@@ -25,5 +26,7 @@ program ecoCatchGame {
     //keyboard.a().onPressDo({ celdaBlanca.moverIzquierda() })
     //keyboard.d().onPressDo({ celdaBlanca.moverDerecha() })
     
+    controlAudio.configurarControles()//ro
+    controlAudio.iniciar()//ro
     game.start()
 }

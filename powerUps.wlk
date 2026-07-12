@@ -1,6 +1,7 @@
 import wollok.game.*
 import cuidadores.*
 import juego.*
+import sonido.*
 
 class PowerUp {
     var property position
@@ -35,7 +36,7 @@ class PowerUp {
 class Mandarina inherits PowerUp {
     override method image() = "mandarina.png"
     override method efectoDeColision() {
-        //juego.sonarFruta() //ro
+        controlAudio.capturaFruta()//ro 
         cuidadores.aumentarVelocidad()
     }
 }
@@ -43,15 +44,15 @@ class Mandarina inherits PowerUp {
 class Calafate inherits PowerUp {
     override method image() = "calafate.png"
     override method efectoDeColision() {
-        //juego.sonarFruta() //ro
+        controlAudio.capturaFruta()//ro
         cuidadores.aumentarVelocidad()
     }
 }
 
 class Frutilla inherits PowerUp {
     override method image() = "frutilla.png"
-
     override method efectoDeColision() {
+        controlAudio.capturaFruta()//ro
         cuidadores.aumentarVelocidad()
     }
 }
@@ -59,7 +60,7 @@ class Frutilla inherits PowerUp {
 class Corazon inherits PowerUp {
     override method image() = "corazon.png"
     override method efectoDeColision() {
-        //juego.sonarCorazon() //ro
+        controlAudio.capturaCorazon()//ro     
         juego.recuperarVida()
     }
 }

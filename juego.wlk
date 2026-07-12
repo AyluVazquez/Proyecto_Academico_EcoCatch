@@ -7,17 +7,13 @@ import nivel2.*
 import viento.*
 import powerUps.*
 import obstaculos.*
+import sonido.*
 
 object juego {
     const avesEnPantalla = [] 
     const powerUps = []
     const obstaculos = []
-    //const property ambiente = game.sound("sonidoDeFondoNiveles.mp3") //ro
-    //const property sonidoDerrota = game.sound("derrota.mp3") //ro
-    //const property sonidoVictoria = game.sound("victoria.mp3") //ro
-    //const property sonidoSplat = game.sound("caca.mp3") //ro
-    //const property sonidoFruta = game.sound("frutas.mp3") //ro
-    //const property sonidoCorazon = game.sound("corazon.mp3")//ro
+   
     var avesAtrapadas = 0
     var avesCaidasAlSuelo = 0
     var nivelActual = 1
@@ -41,20 +37,7 @@ object juego {
         self.prepararEIniciarNivel()
     }
 
-    //method hacerRuidoCaca() {
-    //    sonidoSplat.play()
-    //} //ro
-
-   
-    //method hacerRuidoAveMuerta() {
-    //    game.sound("sonidoMuerte.mp3").play() 
-    //}//ro
     
-
-    //method sonarFruta() = sonidoFruta.play() //ro
-    //method sonarCorazon() = sonidoCorazon.play() //ro
-
-
     method prepararEIniciarNivel() {
         self.detenerTicks()
         avesEnPantalla.clear()
@@ -74,8 +57,7 @@ object juego {
     method cargarNivel() {
         const fondo = new Visual(image = self.configNivel().fondo(), position = game.at(0,0))
         fondo.addVisual()
-        //ambiente.shouldLoop(true) //ro 
-        //ambiente.play() //ro
+       
         
         game.addVisual(cuidadores)
         game.addVisual(marcadorAves)
@@ -85,6 +67,7 @@ object juego {
         keyboard.left().onPressDo({ cuidadores.moverALaIzquierda() })
         keyboard.right().onPressDo({ cuidadores.moverALaDerecha() })
         keyboard.z().onPressDo({ self.volverAlMenu() }) 
+        controlAudio.configurarControles()//ro
 
         // Ticks de gameplay
         game.onTick(self.tickCaida(), "caidaAves", { avesEnPantalla.forEach({ a => a.caer() }) })
@@ -153,6 +136,7 @@ object juego {
         if (self.configNivel().estaActivo()) {
             avesAtrapadas += 1
             marcadorAves.actualizar()
+            controlAudio.capturaAve()//ro
             if (avesAtrapadas >= self.metaAves()) {
                 self.ganarNivel()
             }
@@ -222,22 +206,22 @@ object juego {
     method ganarNivel() {
         self.configNivel().estaActivo(false)
         self.detenerTicks()
-        //if (ambiente.played()) {
-        //    ambiente.stop() 
-        //} //ro
+      
        
         game.clear()
-        //sonidoVictoria.play() //ro
+        
         if (nivelActual == 1) {
             menuFinNivel1.cargar()
         } else {
             menuGanar.cargar()
         }
+        controlAudio.configurarControles()//ro
     }
 
     method pasarANivel2() {
         game.clear() 
         nivelActual = 2
+        controlAudio.configurarControles()//ro
         self.prepararEIniciarNivel()
     }
 
@@ -248,17 +232,14 @@ object juego {
     method gameOver() {
         self.configNivel().estaActivo(false)
         self.detenerTicks()
-        //if (ambiente.played()) {
-        //    ambiente.stop()
-        //} //ro
-        
         game.clear()
-        //sonidoDerrota.play() //ro
+        controlAudio.derrota()//ro
         if (nivelActual == 1) {
             menuReintentarNivel1.cargar()
         } else {
             menuReintentarNivel2.cargar()
         }
+        controlAudio.configurarControles()//ro
     }
 
     method detenerTicks() { 
@@ -274,12 +255,9 @@ object juego {
 
     method volverAlMenu() {
         self.detenerTicks()
-        // if (ambiente.played()) {
-        //    ambiente.stop() 
-        //} //ro
-    
         game.clear() 
-        menuPrincipal.cargar() 
+        menuPrincipal.cargar()
+        controlAudio.configurarControles()//ro 
     }
 }
 

@@ -2,6 +2,7 @@ import juego.*
 import interfaces.*
 import wollok.game.*
 
+
 object configuracionMenu {
     const property botones = [botonJugar, botonComoJugar, botonCreditos]
 
@@ -11,7 +12,7 @@ object configuracionMenu {
         imagenNormal = "jugar.png",
         imagenSeleccionada = "jugarSeleccionado.png", 
         accion = { 
-            //menuPrincipal.detenerMusica() //ro
+            
             menuPrincipal.limpiar()
             juego.iniciar() 
         }

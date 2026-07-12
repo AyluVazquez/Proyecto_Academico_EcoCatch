@@ -37,7 +37,7 @@ class Ave {
     }
 
     method morirEnSuelo() {
-        //juego.hacerRuidoAveMuerta() //ro
+        
         self.estado("Muerto") 
         juego.removerAve(self) 
         juego.registrarAveCaida()
