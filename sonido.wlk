@@ -72,10 +72,4 @@ object controlAudio {
         }
     }
 
-// --- CONFIGURACIÓN DE TECLAS AUTOMÁTICA ---
-    method configurarControles() {
-        // Controles de volumen asignados a S (Subir) y B (Bajar)
-        keyboard.s().onPressDo({ self.subirVolumen() })
-        keyboard.b().onPressDo({ self.bajarVolumen() })
-    }
 }

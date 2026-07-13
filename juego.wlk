@@ -67,7 +67,7 @@ object juego {
         keyboard.left().onPressDo({ cuidadores.moverALaIzquierda() })
         keyboard.right().onPressDo({ cuidadores.moverALaDerecha() })
         keyboard.z().onPressDo({ self.volverAlMenu() }) 
-        controlAudio.configurarControles()//ro
+        
 
         // Ticks de gameplay
         game.onTick(self.tickCaida(), "caidaAves", { avesEnPantalla.forEach({ a => a.caer() }) })
@@ -215,13 +215,13 @@ object juego {
         } else {
             menuGanar.cargar()
         }
-        controlAudio.configurarControles()//ro
+        
     }
 
     method pasarANivel2() {
         game.clear() 
         nivelActual = 2
-        controlAudio.configurarControles()//ro
+        
         self.prepararEIniciarNivel()
     }
 
@@ -239,7 +239,7 @@ object juego {
         } else {
             menuReintentarNivel2.cargar()
         }
-        controlAudio.configurarControles()//ro
+        
     }
 
     method detenerTicks() { 
@@ -257,7 +257,7 @@ object juego {
         self.detenerTicks()
         game.clear() 
         menuPrincipal.cargar()
-        controlAudio.configurarControles()//ro 
+    
     }
 }
 
