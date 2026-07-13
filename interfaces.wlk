@@ -69,7 +69,6 @@ object menuPrincipal {
         keyboard.down().onPressDo({ self.bajar() })
         keyboard.up().onPressDo({ self.subir() })
         keyboard.enter().onPressDo({ self.seleccionar() })
-        controlAudio.configurarControles()//ro
     }
 
     method limpiar() {
@@ -116,7 +115,6 @@ object menuComoJugar {
     method cargar() {
         visual.addVisual()
         keyboard.c().onPressDo({ self.volver() })
-        controlAudio.configurarControles()//ro
     }
 
     method volver() {
@@ -132,7 +130,6 @@ object menuCreditos {
     method cargar() {
         visual.addVisual()
         keyboard.x().onPressDo({ self.volver() })
-        controlAudio.configurarControles()//ro
     }
 
     method volver() {
@@ -152,8 +149,7 @@ object menuFinNivel1 {
         keyboard.num2().onPressDo({
             controlAudio.seleccion() //ro 
             game.clear()
-            pantallaTransicionNivel2.cargar()
-            controlAudio.configurarControles()//ro 
+            pantallaTransicionNivel2.cargar() 
         })
     }
 }
@@ -177,7 +173,7 @@ class MenuReintentarBase {
             controlAudio.seleccion() //ro
             game.clear()
             juego.recomenzarNivelActual()
-            controlAudio.configurarControles()//ro 
+        
         })
     }
 }
@@ -195,7 +191,6 @@ object menuGanar {
             controlAudio.seleccion()//ro
             game.clear()
             menuPrincipal.cargar()
-            controlAudio.configurarControles()//ro
         })
     }
 }

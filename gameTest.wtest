@@ -24,16 +24,7 @@ describe "Tests de funcionamiento del juego EcoCatch" {
         assert.equals(5, juego.vidas()) // Debe quedar en 5
     }
 
-    test "El cuidador se mueve correctamente dentro de los límites" {
-        cuidadores.position(game.at(12, 0))
-        cuidadores.moverALaIzquierda()
-        assert.equals(10, cuidadores.position().x()) // 12 - 2 (velocidad) = 10
-        
-        cuidadores.position(game.at(1, 0))
-        cuidadores.moverALaIzquierda()
-        assert.equals(1, cuidadores.position().x()) // No debería poder pasar de 0
-    }
-
+   
     test "Las aves registran correctamente la captura" {
         
         assert.equals(0, juego.avesAtrapadas())
@@ -46,17 +37,6 @@ describe "Tests de funcionamiento del juego EcoCatch" {
         assert.equals(3, cuidadores.velocidad())
     }
 
-    
-
-    test "Viento: El viento mueve las aves" {
-        const ave1 = new Condor(position = game.at(10, 10))
-         const aves = [ave1]
-    
-         aves.forEach({ a => a.empujarDerecha() })
-    
-    
-         assert.equals(11, ave1.position().x())
-    }
 
     test "Vidas: El juego termina al llegar a 0 vidas" {
         

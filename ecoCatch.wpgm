@@ -26,7 +26,6 @@ program ecoCatchGame {
     //keyboard.a().onPressDo({ celdaBlanca.moverIzquierda() })
     //keyboard.d().onPressDo({ celdaBlanca.moverDerecha() })
     
-    controlAudio.configurarControles()//ro
     controlAudio.iniciar()//ro
     game.start()
 }
