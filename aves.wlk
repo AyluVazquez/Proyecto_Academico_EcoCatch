@@ -123,6 +123,7 @@ class Cardenal inherits Ave {
 object marcadorAves {
     var property position = game.at(22, 12) 
     var property image = "contadorAves0.png"
+    
 
     method actualizar() {
         const numero = juego.avesAtrapadas().toString()

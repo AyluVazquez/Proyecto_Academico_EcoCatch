@@ -5,18 +5,20 @@ object cuidadores {
     var velocidad = 2
     
 
-    method velocidad() = velocidad
+    method velocidad() {
+        return velocidad
+    } 
 
     method image() {
         return "cuidadores.png"
     } 
 
-    method puedeMoverALaIzquierda(salto) {
-        return (position.x() - salto) >= 0
+    method puedeMoverALaIzquierda(distancia) {
+        return (position.x() - distancia) >= 0
     }
 
-    method puedeMoverALaDerecha(salto) {
-        return (position.x() + salto) <= 22 
+    method puedeMoverALaDerecha(distancia) {
+        return (position.x() + distancia) <= 22 
     }
 
     method moverALaIzquierda() {
@@ -54,7 +56,5 @@ object redInvisible {
     }
     method image() = "invisible.png" 
 
-    method moverALaIzquierda() {}
-
-    method moverALaDerecha() {}
+    
 }

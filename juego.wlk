@@ -235,9 +235,9 @@ object juego {
         game.clear()
         controlAudio.derrota()//ro
         if (nivelActual == 1) {
-            menuReintentarNivel1.cargar()
+            menuReintentar.nivel1.cargar()
         } else {
-            menuReintentarNivel2.cargar()
+            menuReintentar.nivel2.cargar()
         }
         
     }

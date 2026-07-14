@@ -18,95 +18,102 @@ class Visual {
     }
 }
 
-class BotonMenu {
-    const property visual
-    const property posicionY
-    const property accion 
-    const property imagenNormal
-    const property imagenSeleccionada
-    
-
-    method ejecutarAccion() {
-        
-        accion.apply() 
-    }
-
-    method seleccionar() {
-        visual.image(imagenSeleccionada)
-    }
-    
-    method deseleccionar() {
-        visual.image(imagenNormal)
-    }
-}
 
 object menuPrincipal {
+    
+    var botonSeleccionado = botonArriba
+
+    const botonArriba = configuracionMenu.botonJugar()
+    const botonMedio = configuracionMenu.botonComoJugar()
+    const botonAbajo = configuracionMenu.botonCreditos()
+    
     const property fondo = new Visual(image = "fondoMenuPrincipal.png")
     const property huellaCursor = new Visual(image = "huella.png", position = game.at(10, 4))
-    
-    var indiceActual = 0 
-    
+
     method botonesDelMenu() {
         return configuracionMenu.botones()
     } 
 
     method cargar() {
-       
-       
-        indiceActual = 0
+        
+        botonSeleccionado = botonArriba
+        
         fondo.addVisual()
-    
 
         self.botonesDelMenu().forEach({ boton => 
             boton.visual().addVisual()
             boton.deseleccionar()
         })
 
-        self.botonesDelMenu().get(indiceActual).seleccionar()
+        botonSeleccionado.seleccionar()
         self.actualizarCursor()
         huellaCursor.addVisual()
 
         keyboard.down().onPressDo({ self.bajar() })
         keyboard.up().onPressDo({ self.subir() })
-        keyboard.enter().onPressDo({ self.seleccionar() })
+        keyboard.enter().onPressDo({ self.confirmarSeleccion() })
     }
 
     method limpiar() {
         fondo.removeVisual()
         self.botonesDelMenu().forEach({ opcion => opcion.visual().removeVisual() })
         huellaCursor.removeVisual()
-        indiceActual = 0
     }
 
     method bajar() {
-        if (indiceActual < self.botonesDelMenu().size() - 1) {
+        if (botonSeleccionado == botonArriba) { 
             controlAudio.cambio() //ro
-            self.botonesDelMenu().get(indiceActual).deseleccionar()
-            indiceActual = indiceActual + 1
+            botonSeleccionado.deseleccionar()
+            botonSeleccionado = botonMedio
+            botonSeleccionado.seleccionar()
             self.actualizarCursor()
-            self.botonesDelMenu().get(indiceActual).seleccionar()
+        } else { 
+            self.esBotonDelMedio()
         }
     }
 
-    method subir() {
-        if (indiceActual > 0) {
-            controlAudio.cambio()//ro
-            self.botonesDelMenu().get(indiceActual).deseleccionar()
-            indiceActual = indiceActual - 1
+    method esBotonDelMedio() {
+        if (botonSeleccionado == botonMedio) {
+            controlAudio.cambio() //ro
+            botonSeleccionado.deseleccionar()
+            botonSeleccionado = botonAbajo
+            botonSeleccionado.seleccionar()
             self.actualizarCursor()
-            self.botonesDelMenu().get(indiceActual).seleccionar()
+        }
+    }
+    
+
+    method subir() {
+        if (botonSeleccionado == botonAbajo) {
+            controlAudio.cambio() //ro
+            botonSeleccionado.deseleccionar()
+            botonSeleccionado = botonMedio
+            botonSeleccionado.seleccionar()
+            self.actualizarCursor()
+        } else {
+            self.esBotonDelMedioSubiendo()
+        }
+    }
+
+    method esBotonDelMedioSubiendo() {
+        if (botonSeleccionado == botonMedio) {
+            controlAudio.cambio() //ro
+            botonSeleccionado.deseleccionar()
+            botonSeleccionado = botonArriba
+            botonSeleccionado.seleccionar()
+            self.actualizarCursor()
         }
     }
 
     method actualizarCursor() {
-        const opcionActual = self.botonesDelMenu().get(indiceActual)
-        huellaCursor.position(game.at(10, opcionActual.posicionY()))
+        huellaCursor.position(game.at(10, botonSeleccionado.posicionY()))
     }
 
-    method seleccionar() {
+    method confirmarSeleccion() {
         controlAudio.seleccion() //ro
-        self.botonesDelMenu().get(indiceActual).ejecutarAccion()
+        botonSeleccionado.ejecutarAccion()
     }
+
 }
 
 object menuComoJugar {
@@ -115,6 +122,7 @@ object menuComoJugar {
     method cargar() {
         visual.addVisual()
         keyboard.c().onPressDo({ self.volver() })
+        
     }
 
     method volver() {
@@ -130,6 +138,7 @@ object menuCreditos {
     method cargar() {
         visual.addVisual()
         keyboard.x().onPressDo({ self.volver() })
+        
     }
 
     method volver() {
@@ -149,7 +158,8 @@ object menuFinNivel1 {
         keyboard.num2().onPressDo({
             controlAudio.seleccion() //ro 
             game.clear()
-            pantallaTransicionNivel2.cargar() 
+            pantallaTransicionNivel2.cargar()
+            
         })
     }
 }
@@ -173,13 +183,21 @@ class MenuReintentarBase {
             controlAudio.seleccion() //ro
             game.clear()
             juego.recomenzarNivelActual()
-        
+            
         })
     }
 }
 
-object menuReintentarNivel1 inherits MenuReintentarBase(visual = new Visual(image = "menuReintentarNivel1.png", position = game.at(0,0))) {}
-object menuReintentarNivel2 inherits MenuReintentarBase(visual = new Visual(image = "menuReintentarNivel2.png", position = game.at(0,0))) {}
+
+object menuReintentar {
+    const property nivel1 = new MenuReintentarBase(
+        visual = new Visual(image = "menuReintentarNivel1.png", position = game.at(0,0))
+    )
+
+    const property nivel2 = new MenuReintentarBase(
+        visual = new Visual(image = "menuReintentarNivel2.png", position = game.at(0,0))
+    )
+}
 
 object menuGanar {
     const property visual = new Visual(image = "menuGanar.png", position = game.at(0,0))
@@ -191,6 +209,7 @@ object menuGanar {
             controlAudio.seleccion()//ro
             game.clear()
             menuPrincipal.cargar()
+            
         })
     }
 }
@@ -202,8 +221,19 @@ object celdaBlanca {
 
     method text() = position.x().toString() + "," + position.y().toString()
 
-    method moverArriba() { position = game.at(position.x(), position.y() + 1) }
-    method moverAbajo() { position = game.at(position.x(), position.y() - 1) }
-    method moverIzquierda() { position = game.at(position.x() - 1, position.y()) }
-    method moverDerecha() { position = game.at(position.x() + 1, position.y()) }
+    method moverArriba() { 
+        position = game.at(position.x(), position.y() + 1) 
+        }
+
+    method moverAbajo() { 
+        position = game.at(position.x(), position.y() - 1) 
+        }
+
+    method moverIzquierda() { 
+        position = game.at(position.x() - 1, position.y()) 
+        }
+        
+    method moverDerecha() { 
+        position = game.at(position.x() + 1, position.y()) 
+        }
 }
