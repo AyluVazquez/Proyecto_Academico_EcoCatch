@@ -9,3 +9,4 @@ object nivel1 {
     method fondo() = "fondoEcoparque1.png"
     method cantidadEspecies() = 4
 }
+
