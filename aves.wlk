@@ -11,8 +11,14 @@ class Ave {
     method peso()
     method rareza() 
     method especie() 
-    method alturaSuelo() 
-    method alturaRed() 
+
+    method alturaSuelo() {
+        return 0
+    }
+
+    method alturaRed() {
+        return 0
+    }
 
     method image() = self.especie() + estado + ".png"
 
@@ -75,48 +81,42 @@ class Condor inherits Ave {
     override method peso() = 3       
     override method rareza() = 2     
     override method especie() = "condor"
-    override method alturaSuelo() = 0  
-    override method alturaRed() = 0
+    
 }
 
 class Guacamayo inherits Ave {
     override method peso() = 2     
     override method rareza() = 5     
     override method especie() = "guacamayo"
-    override method alturaSuelo() = 0  
-    override method alturaRed() = 0 
+    
 }
 
 class Colibri inherits Ave {
     override method peso() = 1 
     override method rareza() = 6     
     override method especie() = "colibri" 
-    override method alturaSuelo() = 0  
-    override method alturaRed() = 0 
+    
 }
 
 class Flamenco inherits Ave {
     override method peso() = 2 
     override method rareza() = 7     
     override method especie() = "flamenco" 
-    override method alturaSuelo() = 0  
-    override method alturaRed() = 0
+    
 }
 
 class Coscoroba inherits Ave {
     override method peso() = 2 
     override method rareza() = 6
     override method especie() = "coscoroba" 
-    override method alturaSuelo() = 0
-    override method alturaRed() = 0
+    
 }
 
 class Cardenal inherits Ave {
     override method peso() = 1 
     override method rareza() = 6
     override method especie() = "cardenal" 
-    override method alturaSuelo() = 0
-    override method alturaRed() = 0
+    
 }
 
 
