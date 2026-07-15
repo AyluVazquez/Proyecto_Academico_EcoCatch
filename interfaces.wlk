@@ -142,7 +142,6 @@ object menuCreditos {
 
     method volver() {
         controlAudio.seleccion() //ro
-        game.clear()
         menuPrincipal.cargar()
     }
 }
