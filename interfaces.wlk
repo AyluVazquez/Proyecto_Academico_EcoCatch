@@ -36,6 +36,8 @@ object menuPrincipal {
 
     method cargar() {
         
+        game.clear()
+
         botonSeleccionado = botonArriba
         
         fondo.addVisual()
@@ -55,9 +57,7 @@ object menuPrincipal {
     }
 
     method limpiar() {
-        fondo.removeVisual()
-        self.botonesDelMenu().forEach({ opcion => opcion.visual().removeVisual() })
-        huellaCursor.removeVisual()
+        game.clear()
     }
 
     method bajar() {
@@ -127,7 +127,6 @@ object menuComoJugar {
 
     method volver() {
         controlAudio.seleccion()//ro
-        game.clear()
         menuPrincipal.cargar()
     }
 }

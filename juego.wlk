@@ -225,6 +225,7 @@ object juego {
     }
 
     method recomenzarNivelActual() {
+        game.clear()
         self.prepararEIniciarNivel()
     }
 
@@ -234,9 +235,9 @@ object juego {
         game.clear()
         controlAudio.derrota()//ro
         if (nivelActual == 1) {
-            menuReintentar.nivel1.cargar()
+            menuReintentar.nivel1().cargar()
         } else {
-            menuReintentar.nivel2.cargar()
+            menuReintentar.nivel2().cargar()
         }
         
     }
