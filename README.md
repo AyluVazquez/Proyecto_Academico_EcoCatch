@@ -109,7 +109,7 @@ Attanasio Facundo: Mecánicas de aves, interfaces de usuario
 
 Maceiro Milagros: Obstáculos y Power-ups 
 
-* Crear las superclases PowerUp y Obstáculo junto con sus subclases.
+* Crear la superclase ObjetoQueCae con las clases PowerUp y Obstáculo y sus respectivas subclases.
 * Implementar el spawn, la caída, la eliminación y efecto del viento de obstáculos y power-ups.
 * Configurar una mayor frecuencia de aparición de power-ups en el nivel 2.
 * Implementar los efectos de colisión mediante polimorfismo:
