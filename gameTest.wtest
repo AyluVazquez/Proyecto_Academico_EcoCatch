@@ -4,10 +4,8 @@ import ecoCatch.*
 import cuidadores.*
 import aves.*
 import juego.*
-import obstaculos.*
+import objetoQueCae.*
 import viento.*
-import powerUps.*
-
 
 describe "Tests de funcionamiento del juego EcoCatch" {
 

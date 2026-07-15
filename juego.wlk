@@ -5,8 +5,7 @@ import interfaces.*
 import nivel1.*
 import nivel2.*
 import viento.*
-import powerUps.*
-import obstaculos.*
+import objetoQueCae.*
 import sonido.*
 
 object juego {
