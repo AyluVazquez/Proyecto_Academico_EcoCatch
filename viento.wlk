@@ -46,7 +46,7 @@ object viento {
         const visual = new Visual(image = imagen, position = posicion)
         game.addVisual(visual)
         visuales.add(visual)
-        controlAudio.viento()//ro
+        controlAudio.viento()
     }
 
     method ocultarAsset() {

@@ -46,7 +46,7 @@ class PowerUp inherits ObjetoQueCae{
 class Mandarina inherits PowerUp {
     override method image() = "mandarina.png"
     override method efectoDeColision() {
-        controlAudio.capturaFruta()//ro 
+        controlAudio.capturaFruta()
         cuidadores.aumentarVelocidad()
     }
 }
@@ -54,7 +54,7 @@ class Mandarina inherits PowerUp {
 class Calafate inherits PowerUp {
     override method image() = "calafate.png"
     override method efectoDeColision() {
-        controlAudio.capturaFruta()//ro
+        controlAudio.capturaFruta()
         cuidadores.aumentarVelocidad()
     }
 }
@@ -62,7 +62,7 @@ class Calafate inherits PowerUp {
 class Frutilla inherits PowerUp {
     override method image() = "frutilla.png"
     override method efectoDeColision() {
-        controlAudio.capturaFruta()//ro
+        controlAudio.capturaFruta()
         cuidadores.aumentarVelocidad()
     }
 }
@@ -70,7 +70,7 @@ class Frutilla inherits PowerUp {
 class Corazon inherits PowerUp {
     override method image() = "corazon.png"
     override method efectoDeColision() {
-        controlAudio.capturaCorazon()//ro     
+        controlAudio.capturaCorazon()    
         juego.recuperarVida()
     }
 }

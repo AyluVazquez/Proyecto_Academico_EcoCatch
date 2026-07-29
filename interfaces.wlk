@@ -62,7 +62,7 @@ object menuPrincipal {
 
     method bajar() {
         if (botonSeleccionado == botonArriba) { 
-            controlAudio.cambio() //ro
+            controlAudio.cambio()
             botonSeleccionado.deseleccionar()
             botonSeleccionado = botonMedio
             botonSeleccionado.seleccionar()
@@ -74,7 +74,7 @@ object menuPrincipal {
 
     method esBotonDelMedio() {
         if (botonSeleccionado == botonMedio) {
-            controlAudio.cambio() //ro
+            controlAudio.cambio()
             botonSeleccionado.deseleccionar()
             botonSeleccionado = botonAbajo
             botonSeleccionado.seleccionar()
@@ -85,7 +85,7 @@ object menuPrincipal {
 
     method subir() {
         if (botonSeleccionado == botonAbajo) {
-            controlAudio.cambio() //ro
+            controlAudio.cambio() 
             botonSeleccionado.deseleccionar()
             botonSeleccionado = botonMedio
             botonSeleccionado.seleccionar()
@@ -97,7 +97,7 @@ object menuPrincipal {
 
     method esBotonDelMedioSubiendo() {
         if (botonSeleccionado == botonMedio) {
-            controlAudio.cambio() //ro
+            controlAudio.cambio() 
             botonSeleccionado.deseleccionar()
             botonSeleccionado = botonArriba
             botonSeleccionado.seleccionar()
@@ -110,7 +110,7 @@ object menuPrincipal {
     }
 
     method confirmarSeleccion() {
-        controlAudio.seleccion() //ro
+        controlAudio.seleccion() 
         botonSeleccionado.ejecutarAccion()
     }
 
@@ -126,7 +126,7 @@ object menuComoJugar {
     }
 
     method volver() {
-        controlAudio.seleccion()//ro
+        controlAudio.seleccion()
         menuPrincipal.cargar()
     }
 }
@@ -141,7 +141,7 @@ object menuCreditos {
     }
 
     method volver() {
-        controlAudio.seleccion() //ro
+        controlAudio.seleccion() 
         menuPrincipal.cargar()
     }
 }
@@ -152,9 +152,9 @@ object menuFinNivel1 {
 
     method cargar() {
         visual.addVisual()
-        controlAudio.victoria()//ro
+        controlAudio.victoria()
         keyboard.num2().onPressDo({
-            controlAudio.seleccion() //ro 
+            controlAudio.seleccion() 
             game.clear()
             pantallaTransicionNivel2.cargar()
             
@@ -178,7 +178,7 @@ class MenuReintentarBase {
     method cargar() {
         visual.addVisual()
         keyboard.r().onPressDo({ 
-            controlAudio.seleccion() //ro
+            controlAudio.seleccion() 
             game.clear()
             juego.recomenzarNivelActual()
             
@@ -202,9 +202,9 @@ object menuGanar {
 
     method cargar() {
         visual.addVisual()
-        controlAudio.victoria()//ro
+        controlAudio.victoria()
         keyboard.v().onPressDo({
-            controlAudio.seleccion()//ro
+            controlAudio.seleccion()
             game.clear()
             menuPrincipal.cargar()
             

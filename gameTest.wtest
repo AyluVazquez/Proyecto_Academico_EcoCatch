@@ -14,12 +14,12 @@ describe "Tests de funcionamiento del juego EcoCatch" {
     }
 
     test "Recuperar vida no supera el máximo de 5" {
-        juego.registrarAveCaida() // Baja a 4
+        juego.registrarAveCaida() 
         assert.equals(4, juego.vidas())
-        juego.recuperarVida()     // Sube a 5
+        juego.recuperarVida()     
         assert.equals(5, juego.vidas())
-        juego.recuperarVida()     // Intenta subir a 6
-        assert.equals(5, juego.vidas()) // Debe quedar en 5
+        juego.recuperarVida()     
+        assert.equals(5, juego.vidas()) 
     }
 
    
@@ -38,7 +38,11 @@ describe "Tests de funcionamiento del juego EcoCatch" {
 
     test "Vidas: El juego termina al llegar a 0 vidas" {
         
-        5.times { i => juego.registrarAveCaida() }
+        juego.registrarAveCaida()
+        juego.registrarAveCaida()
+        juego.registrarAveCaida()
+        juego.registrarAveCaida()
+        juego.registrarAveCaida()
         assert.equals(0, juego.vidas())
     }
 

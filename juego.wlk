@@ -135,7 +135,7 @@ object juego {
         if (self.configNivel().estaActivo()) {
             avesAtrapadas += 1
             marcadorAves.actualizar()
-            controlAudio.capturaAve()//ro
+            controlAudio.capturaAve()
             if (avesAtrapadas >= self.metaAves()) {
                 self.ganarNivel()
             }
@@ -233,7 +233,7 @@ object juego {
         self.configNivel().estaActivo(false)
         self.detenerTicks()
         game.clear()
-        controlAudio.derrota()//ro
+        controlAudio.derrota()
         if (nivelActual == 1) {
             menuReintentar.nivel1().cargar()
         } else {
